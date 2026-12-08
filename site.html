@@ -1,25 +1,29 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Snitch Shop — vapy z dostawą w Polsce</title>
+<title>Snitch Shop</title>
 <meta name="description" content="Snitch Shop — e-papierosy, pody, cartridge i e-liquidy. Dostawa Paczkomat InPost, Żabka, kurier. Tylko dla osób 18+.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#090e11">
 <link rel="icon" href="images/logo-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>:root{--bg:#090e11;--s1:#0f171b;--s2:#16222a;--line:rgba(255,255,255,.08);--text:#eef3f2;--mut:#8fa3a8;--mint:#5ee6c4;--lilac:#b79cff;--onm:#05201a;--r:18px}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+<style>:root{--bg:#090e11;--s1:#0f171b;--s2:#16222a;--line:rgba(255,255,255,.08);--text:#eef3f2;--mut:#8fa3a8;--mint:#73489d;--mt:#b08ad8;--lilac:#b79cff;--onm:#ffffff;--r:18px}
+*{box-sizing:border-box;margin:0;touch-action:manipulation}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,.logo,.btn,.pname,.ct-lbl b,.stp i,.tot{font-family:Poppins,Inter,Arial,sans-serif}
 a{color:inherit;text-decoration:none}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}img{display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}.sp{flex:1}
 /* header */
+.pbar{background:linear-gradient(90deg,#5b3584,#73489d);color:#fff;text-align:center;padding:7px 14px;font-size:14px;font-weight:600;display:flex;gap:6px 14px;justify-content:center;align-items:center}.pbar a{background:#fff;color:#4a2a70;border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap}.pbar small{opacity:.8;font-weight:500;display:block;font-size:11.5px;margin-top:1px}.pbar span{text-align:left}@media(min-width:700px){.pbar small{display:inline;margin:0 0 0 6px;font-size:inherit}.pbar small:before{content:'· '}}
+.ppill{display:inline-flex;align-items:center;gap:8px;background:rgba(115,72,157,.25);border:1px solid #73489d;color:#e3d2f5;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;margin:0 0 14px}
+.pbox{background:linear-gradient(135deg,rgba(115,72,157,.28),rgba(115,72,157,.08));border:1px solid #73489d;border-radius:var(--r);padding:16px 18px;margin:0 0 16px}.pbox b{display:block;font-size:17px;margin-bottom:4px}.pbox p{color:var(--mut);font-size:14px;margin:0 0 12px}.pbox .btn{min-height:42px}
 .hdr{position:sticky;top:0;z-index:30;background:rgba(9,14,17,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:22px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}.logo img{width:30px;height:30px;border-radius:8px}
-nav{display:flex;gap:6px}nav a{padding:8px 12px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut)}nav a:hover,nav a.on{color:var(--text);background:var(--s2)}
+@media(max-width:360px){.hd{gap:6px}.logo{font-size:16px;gap:7px}.logo img{width:26px;height:26px}.cartbtn{padding:0 11px}}
+nav{display:flex;gap:2px}nav a{white-space:nowrap;padding:8px 10px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut)}nav a:hover,nav a.on{color:var(--text);background:var(--s2)}
 .lang{font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;padding:8px 6px}.lang i{font-style:normal;margin:0 3px;opacity:.5}.lang:hover{color:var(--text)}
-.cartbtn{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;background:var(--mint);color:var(--onm);font-weight:700;font-size:14px}
-.cnt{background:var(--onm);color:var(--mint);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn{display:flex;align-items:center;gap:8px;height:42px;white-space:nowrap;flex-shrink:0;padding:0 16px;border-radius:99px;background:var(--mint);color:var(--onm);font-weight:700;font-size:14px}
+.cnt{background:#fff;color:var(--mint);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
 .burger{display:none;width:42px;height:42px;border-radius:50%;background:var(--s2);place-items:center;cursor:pointer}
 .mmenu{display:none;flex-direction:column;background:var(--bg);border-top:1px solid var(--line)}.mmenu.open{display:flex}.mmenu a{padding:15px 20px;font-weight:500;border-bottom:1px solid var(--line);cursor:pointer}
 /* buttons */
@@ -35,12 +39,19 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
 h1{font-size:clamp(30px,4.6vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
 .htxt p{font-size:19px;color:#c9d6d4;margin:18px 0 28px;max-width:440px}
 .hban img{width:100%;aspect-ratio:746/400;object-fit:cover;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.hban{position:relative}
+.hban .sl{display:grid;touch-action:pan-y}
+.hban .sl img{grid-area:1/1;opacity:0;transition:opacity .6s;pointer-events:none}
+.hban .sl img.on{opacity:1}
+.hban .dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.hban .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:all .25s}
+.hban .dots button.on{background:#a78bfa;width:22px;border-radius:5px}
 /* strip */
 .strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .strip div{padding:18px 20px;border-right:1px solid var(--line)}.strip div:last-child{border:0}.strip b{display:block;font-size:15px;font-weight:600}.strip span{font-size:13px;color:var(--mut)}
 .sec{margin:56px 0}.sec h2,.pg h1+.sub+*{}h2{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:22px}
 /* tiles */
-.ct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ct-tile.on{box-shadow:0 0 0 2px var(--mint)}.ct-grid:has(.on) .ct-tile:not(.on) img{opacity:.5}.ct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .ct-tile{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#000}.ct-tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.ct-tile:hover img{transform:scale(1.05)}
 .ct-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 55%)}
 .ct-lbl{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}.ct-lbl b{display:block;font-size:19px;font-weight:700}.ct-lbl span{font-size:13px;color:#c3d1cf}
@@ -48,21 +59,21 @@ h1{font-size:clamp(30px,4.6vw,58px);line-height:1.04;font-weight:800;letter-spac
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
 .pc{display:block}.pimg{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#000;margin-bottom:10px}.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.pc:hover .pimg img{transform:scale(1.04)}
 .tag{position:absolute;top:10px;left:10px;background:var(--mint);color:var(--onm);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
-.pname{font-weight:600;font-size:15px;line-height:1.25}.pprice{color:var(--mint);font-weight:700;font-size:15px;margin-top:2px}.pprice s,.tier s{color:var(--mut);font-weight:500}
+.pname{font-weight:600;font-size:15px;line-height:1.25}.pprice{color:var(--mt);font-weight:700;font-size:15px;margin-top:2px}.pprice s,.tier s{color:var(--mut);font-weight:500}
 /* steps / contact */
-.stps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.stp i{display:block;font-style:normal;font-weight:800;font-size:46px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--mint);margin-bottom:12px}.stp b{display:block;font-size:18px;font-weight:600}.stp p{color:var(--mut);font-size:15px;margin-top:4px}
+.rvwrap{position:relative}.rvs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rev{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;margin:0;background:var(--s1);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}.rev img{width:100%;border-radius:12px;display:block}.rev blockquote{margin:0}.rev .qm{display:block;font:700 44px/0.8 Poppins,Arial,sans-serif;color:var(--mt);height:22px}.rev p{color:var(--text);font-size:15px;line-height:1.55}.rev figcaption{margin-top:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.rev figcaption b{color:var(--text);font-weight:600}.rvs::-webkit-scrollbar{display:none}.rvnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--mint);color:var(--onm);display:grid;place-items:center;cursor:pointer}.rvnav svg{width:20px;height:20px}.rvnav.prev{left:-20px}.rvnav.next{right:-20px}@media(max-width:900px){.rev{flex-basis:82%}.rvnav{display:none}}.sec[id],.info section{scroll-margin-top:84px}.info:has(.on) section:not(.on){opacity:.5}.info section.on h3{color:var(--mt)}.stps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.stp i{display:block;font-style:normal;font-weight:800;font-size:46px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--mt);margin-bottom:12px}.stp b{display:block;font-size:18px;font-weight:600}.stp p{color:var(--mut);font-size:15px;margin-top:4px}
 .contact{display:flex;gap:28px;align-items:center;background:var(--s1);border-radius:26px;padding:28px}.contact img{width:150px;height:150px;border-radius:20px;object-fit:cover;flex:none}
 .contact h3{font-size:24px;font-weight:700}.contact p{color:var(--mut);margin:6px 0 18px}.cbtns{display:flex;gap:10px;flex-wrap:wrap}
 /* footer */
 .ftr{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 110px;color:var(--mut);font-size:14px}.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}.fgrid b{display:block;color:var(--text);margin-bottom:8px}.fgrid a{display:block;padding:4px 0}.fgrid a:hover{color:var(--text)}.age{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
 /* pages */
-.pg{padding-top:22px}.pg h1{font-size:clamp(28px,3.4vw,40px)}.sub{color:var(--mut);margin:4px 0 22px}
+.pg{padding-top:22px}.pg h1{font-size:clamp(28px,3.4vw,40px)}.pg h1+.two{margin-top:22px}.sub{color:var(--mut);margin:4px 0 22px}
 .back{display:inline-flex;align-items:center;gap:4px;color:var(--mut);font-size:14px;font-weight:500;margin-bottom:14px;padding:6px 10px 6px 0}.back:hover{color:var(--text)}.back svg{width:18px;height:18px}
 .mlay{display:block}.mhead>*,.two>*,.hero-in>*{min-width:0}.mhead{display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:start;margin-bottom:26px}
 .mimg{aspect-ratio:1;border-radius:22px;overflow:hidden;background:#000}.mimg img{width:100%;height:100%;object-fit:cover}
-.minfo h1{font-size:clamp(28px,3.2vw,42px)}.mprice{color:var(--mint);font:700 26px Poppins,sans-serif;margin:6px 0 4px}.mprice s{color:var(--mut);font-weight:500;font-size:18px}.saleline{display:inline-block;background:var(--mint);color:var(--onm);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.minfo h1{font-size:clamp(28px,3.2vw,42px)}.mprice{color:var(--mt);font:700 26px Poppins,sans-serif;margin:6px 0 4px}.mprice s{color:var(--mut);font-weight:500;font-size:18px}.saleline{display:inline-block;background:var(--mint);color:var(--onm);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
 .tiers-l{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px}
-.tiers{display:flex;flex-wrap:wrap;gap:8px}.tier{background:var(--s1);border-radius:12px;padding:8px 14px;min-width:92px}.tier span{display:block;font-size:12px;color:var(--mut)}.tier b{font-size:16px;font-weight:700}.tier.on{background:var(--mint);color:var(--onm)}.tier.on span{color:#0b4d3f}
+.tiers{display:flex;flex-wrap:wrap;gap:8px}.tier{background:var(--s1);border-radius:12px;padding:8px 14px;min-width:92px}.tier span{display:block;font-size:12px;color:var(--mut)}.tier b{font-size:16px;font-weight:700}.tier.on{background:var(--mint);color:var(--onm)}.tier.on span{color:#e6dcf2}
 .fvs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 .fv{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:8px 10px 8px 16px;border-radius:14px;background:var(--s1);transition:background .15s}.fv.has{background:var(--s2);box-shadow:inset 3px 0 0 var(--mint)}.fv.out{opacity:.5}
 .fn{min-width:0}.fn span{font-weight:500;line-height:1.25;display:block}.fn small{color:#8b8b96;font-size:12px}
@@ -71,64 +82,126 @@ h1{font-size:clamp(30px,4.6vw,58px);line-height:1.04;font-weight:800;letter-spac
 .two{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:start}
 .grp{background:var(--s1);border-radius:20px;padding:6px 16px 8px;margin-bottom:12px}.gh{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.gh .th{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#000;flex:none}.gh .th img{width:100%;height:100%;object-fit:cover}.gh .nm{flex:1;min-width:0}.gh b{display:block;font-family:Poppins,sans-serif;font-weight:600;line-height:1.25}.gh small{color:var(--mut);font-size:13px}.gh .sm{font-weight:700;font-family:Poppins,sans-serif}
 .gr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}.gr+.gr{border-top:1px solid rgba(255,255,255,.04)}.gr>span{min-width:0;font-size:15px}
-.sum{background:var(--s1);border-radius:22px;padding:22px;position:sticky;top:84px}.sum.flat{position:static;text-align:left;margin:22px 0 18px}.sum .l{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--mut);font-size:15px}.sum .l b{color:var(--text)}.mint{color:var(--mint)!important}
+.sum{background:var(--s1);border-radius:22px;padding:22px;position:sticky;top:84px}.sum.flat{position:static;text-align:left;margin:22px 0 18px}.sum .l{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--mut);font-size:15px}.sum .l b{color:var(--text)}.mint{color:var(--mt)!important}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin:10px 0 16px;padding-top:14px;font-size:21px;font-weight:700}.sum .btn.big{width:100%}
-.up{background:rgba(94,230,196,.1);color:var(--mint);border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0}.up b{color:#fff}
+.up{background:linear-gradient(135deg,rgba(176,138,216,.22),rgba(176,138,216,.10));box-shadow:inset 0 0 0 1.5px rgba(176,138,216,.55);color:#efe4fb;border-radius:14px;padding:13px 15px;font-size:14.5px;margin:10px 0}.up b{color:#fff}
+.tr3{margin-top:14px;display:grid;gap:8px;font-size:13px;color:#aebcc0}.tr3 span:before{content:'\2713';color:var(--mt);margin-right:8px;font-weight:700}.rv1{margin-top:14px;background:#161f24;border-radius:14px;padding:12px 14px;font-size:13px;color:#cdd9db;line-height:1.45}.rv1 b{color:#fff;display:block;margin-bottom:3px;font-size:12px;opacity:.85}
+#f-kodpacz+.hint{background:rgba(176,138,216,.10);border-radius:10px;padding:8px 11px;font-size:12.5px;color:#d9c7ee;margin-top:8px}.up b{color:#fff}
 .sh{display:block;font-family:Poppins,sans-serif;margin-bottom:8px}.ol{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ol b{display:block;font-size:14px}.ol>span{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}.ol em{font-style:normal;color:var(--text)}
 .fm{background:var(--s1);border-radius:22px;padding:24px}.fm h3{font-size:16px;font-weight:600;margin-bottom:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.seg.s3{grid-template-columns:1fr 1fr 1fr;margin-bottom:6px}.seg div{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--s2);font-weight:600;font-size:15px;cursor:pointer;text-align:center;padding:0 6px}.seg .on{background:var(--mint);color:var(--onm)}
-label{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px}input.in{width:100%;min-height:52px;padding:0 16px;border:0;border-radius:14px;background:var(--s2);color:var(--text);font:400 16px Inter,Arial,sans-serif;outline:none}input.in:focus{box-shadow:0 0 0 2px var(--mint)}input.in::placeholder{color:#5a6c71}.hint{font-size:12px;color:var(--mut);margin-top:6px}
+label{display:block;font-size:13px;color:#aebcc0;font-weight:500;margin:18px 0 8px}label i{color:var(--mt);font-style:normal}input.in{width:100%;min-height:54px;padding:0 16px;border:0;border-radius:14px;background:#161f24;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);color:var(--text);font:400 16px Inter,Arial,sans-serif;outline:none}input.in:focus{box-shadow:inset 0 0 0 2px var(--mt),0 0 0 4px rgba(176,138,216,.18)}input.in::placeholder{color:#7d9197}.cod{background:rgba(176,138,216,.10);box-shadow:inset 0 0 0 1px rgba(176,138,216,.28);border-radius:12px;padding:11px 14px;font-size:13.5px;color:#d9c7ee;margin:-8px 0 6px}.trust{margin-top:12px;display:grid;gap:6px;font-size:13px;color:#9fb0b5;text-align:center}.fm h3{margin-top:26px}.fm h3:first-child{margin-top:0}.hint{font-size:12px;color:var(--mut);margin-top:6px}
 .center{text-align:center;max-width:500px;margin:56px auto}.center p{color:var(--mut);margin:12px 0 26px}.center h1{font-size:clamp(28px,4vw,40px)}.ok{width:72px;height:72px;border-radius:50%;background:var(--mint);color:var(--onm);display:grid;place-items:center;margin:0 auto 20px}.ok svg{width:34px;height:34px}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.info section{border-top:2px solid var(--mint);padding-top:18px}.info h3{display:flex;gap:10px;align-items:center;font-size:20px;margin-bottom:12px}.info h3 svg{color:var(--mint)}.info p{color:var(--mut);font-size:15px;margin-bottom:10px}.info p b{color:var(--text)}.meth{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.meth span{background:var(--s2);border-radius:99px;padding:4px 12px;font-size:13px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.info section{border-top:2px solid var(--mint);padding-top:18px}.info h3{display:flex;gap:10px;align-items:center;font-size:20px;margin-bottom:12px}.info h3 svg{color:var(--mt)}.info p{color:var(--mut);font-size:15px;margin-bottom:10px}.info p b{color:var(--text)}.meth{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.meth span{background:var(--s2);border-radius:99px;padding:4px 12px;font-size:13px}
 /* overlays */
-.ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(5,9,11,.82);backdrop-filter:blur(10px);padding:16px}.ov.hidden{display:none}
+.ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(5,9,11,.82);backdrop-filter:blur(10px);padding:16px}.ov.hidden{display:none}.ov.solid{background:#090e11;backdrop-filter:none}
 .lang-card,.age-card,.dlg{background:var(--s1);border-radius:26px;padding:34px 26px 28px;width:100%;max-width:340px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .lang-title{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.16em;margin-bottom:8px}.lang-heading{font:700 22px Poppins,sans-serif;margin-bottom:24px}
 .lang-btns{display:flex;gap:12px}.lang-btn{flex:1;padding:22px 10px;border-radius:18px;border:0;background:var(--s2);color:var(--text);font:800 28px Poppins,sans-serif;cursor:pointer;transition:.18s}.lang-btn:hover,.lang-btn:active{background:var(--mint);color:var(--onm)}
 .age-card{max-width:360px}.age-card img{width:120px;height:120px;object-fit:cover;border-radius:22px;margin:0 auto 14px}.age-title{font:700 21px Poppins,sans-serif;margin-bottom:20px}.age-card .btn{width:100%;margin-top:10px}.age-card p{color:var(--mut);font-size:14px}
 .dlg p{margin:6px 0 20px;font-size:16px}.dlg .btn{width:100%}
 /* mobile bar */
-.cbar{display:none}
+.cbar{display:none}.cup{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){
- nav{display:none}.lang{display:none}.burger{display:grid}.hd{gap:10px;height:58px}.cartbtn{height:40px;padding:0 14px}.cartbtn .ct{display:none}
- .hero{min-height:0}.hero::after{background:linear-gradient(180deg,rgba(9,14,17,.55),rgba(9,14,17,.9) 70%,var(--bg))}.hero-in{grid-template-columns:1fr;gap:22px;padding-top:34px;padding-bottom:30px}.htxt p{font-size:16px;margin:12px 0 22px}.btn.big{min-height:52px}.hero .btn.big{width:100%}
- .strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.strip div{padding:14px 16px}
- .sec{margin:40px 0}.ct-grid{grid-template-columns:1fr 1fr;gap:10px}.ct-tile{aspect-ratio:1}.ct-lbl b{font-size:16px}.pgrid{grid-template-columns:1fr 1fr;gap:18px 10px}.pname{font-size:14px}
- .stps{grid-template-columns:1fr;gap:22px}.stp{display:grid;grid-template-columns:64px 1fr;column-gap:8px}.stp i{grid-row:span 2;font-size:38px;margin:0}.contact{flex-direction:column;align-items:flex-start;padding:22px;gap:16px}.contact img{width:96px;height:96px}.cbtns .btn{width:100%}
- .fgrid{grid-template-columns:1fr}.ftr{padding-bottom:120px}
- .mhead{grid-template-columns:1fr;gap:16px}.mimg{aspect-ratio:16/10;border-radius:18px}.mimg img{object-position:center 40%}.minfo h1{font-size:26px}.mprice{font-size:22px;margin:2px 0}.tiers-l{margin:14px 0 8px}.tiers{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.tiers::-webkit-scrollbar{display:none}.tier{flex:none;min-width:86px}
- .fvs{grid-template-columns:1fr;gap:6px}.fv{min-height:54px}
- .two{grid-template-columns:1fr;gap:18px}.sum{position:static}.grp{padding:4px 14px 6px}.gh{padding:10px 0}.gh .th{width:46px;height:46px}.qty button{width:38px;height:38px}
- .info{grid-template-columns:1fr;gap:26px}.seg.s3 div{font-size:14px}
- .cbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;align-items:center;justify-content:space-between;height:54px;padding:0 20px;border-radius:99px;background:var(--mint);color:var(--onm);font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}.cbar span{display:flex;gap:10px;align-items:center}
+nav{display:none}.lang{display:none}.burger{display:grid}.hd{gap:10px;height:58px}.cartbtn{height:40px;padding:0 14px}.cartbtn .ct{display:none}
+.hero{min-height:0}.hero::after{background:linear-gradient(180deg,rgba(9,14,17,.55),rgba(9,14,17,.9) 70%,var(--bg))}.hero-in{grid-template-columns:1fr;gap:22px;padding-top:34px;padding-bottom:30px}.htxt p{font-size:16px;margin:12px 0 22px}.btn.big{min-height:52px}.hero .btn.big{width:100%}
+.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.strip div{padding:14px 16px}
+.sec{margin:40px 0}.ct-grid{grid-template-columns:1fr 1fr;gap:10px}.ct-tile{aspect-ratio:1}.ct-lbl b{font-size:16px}.pgrid{grid-template-columns:1fr 1fr;gap:18px 10px}.pname{font-size:14px}
+.stps{grid-template-columns:1fr;gap:22px}.stp{display:grid;grid-template-columns:64px 1fr;column-gap:8px}.stp i{grid-row:span 2;font-size:38px;margin:0}.contact{flex-direction:column;align-items:flex-start;padding:22px;gap:16px}.contact img{display:none}.cbtns .btn{width:100%}
+.fgrid{grid-template-columns:1fr}.ftr{padding-bottom:120px}
+.mhead{grid-template-columns:1fr;gap:16px}.mimg{aspect-ratio:16/10;border-radius:18px}.mimg img{object-position:center 40%}.minfo h1{font-size:26px}.mprice{font-size:22px;margin:2px 0}.tiers-l{margin:14px 0 8px}.tiers{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.tiers::-webkit-scrollbar{display:none}.tier{flex:none;min-width:86px}
+.fvs{grid-template-columns:1fr;gap:6px}.fv{min-height:54px}
+.two{grid-template-columns:1fr;gap:18px}.sum{position:static}.grp{padding:4px 14px 6px}.gh{padding:10px 0}.gh .th{width:46px;height:46px}.qty button{width:38px;height:38px}
+.info{grid-template-columns:1fr;gap:26px}.seg.s3 div{font-size:14px}
+.cup{display:block;position:fixed;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);z-index:40;margin:0;background:#0E1A18;box-shadow:inset 0 0 0 1.5px #3FBFA2,0 10px 30px rgba(0,0,0,.5);color:#E6EFEE;font-size:14px;line-height:1.4;border-radius:16px;padding:10px 14px}.cup b{color:#5EE6C4}.view.hascup{padding-bottom:84px}
+.cbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;align-items:center;justify-content:space-between;height:54px;padding:0 20px;border-radius:99px;background:var(--mint);color:var(--onm);font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}.cbar span{display:flex;gap:10px;align-items:center}
 }
 
 /* ---- мини-анимации ---- */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--mint)}100%{transform:scale(1)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.view.enter{animation:fadeUp .38s cubic-bezier(.2,.7,.2,1) both}
-.view.enter .htxt h1,.view.enter .htxt p,.view.enter .htxt .btn{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}.view.enter .htxt p{animation-delay:.08s}.view.enter .htxt .btn{animation-delay:.16s}.view.enter .hban{animation:fadeUp .7s .12s cubic-bezier(.2,.7,.2,1) both}
-.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.rv-on .rv.in{opacity:1;transform:none}
-.cartbtn.bump{animation:bump .35s ease}.qty em.pop{display:inline-block;animation:pop .3s ease}.cbar.cbar-in{animation:slideUp .4s cubic-bezier(.2,.7,.2,1) both}
-.ov:not(.hidden){animation:fadeIn .25s ease}.ov:not(.hidden)>.lang-card,.ov:not(.hidden)>.age-card,.ov:not(.hidden)>.dlg{animation:popIn .3s cubic-bezier(.2,.7,.2,1) both}
-.mmenu.open{animation:fadeUp .22s ease both}
 .btn,.qty button,.fv,.pc,.ct-tile,.tier,.seg div,.cartbtn{transition:transform .18s ease,background .18s ease,filter .18s ease,box-shadow .18s ease}
 .btn:hover{transform:translateY(-1px)}.pc:active,.ct-tile:active{transform:scale(.985)}.qty button:active{transform:scale(.88)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*,*::before,*::after{transition:none!important}html{scroll-behavior:auto!important}
 .mmenu .mlang{display:flex;gap:8px;padding:14px 20px}.mmenu .mlang a{flex:none;padding:8px 18px;border:0;border-radius:99px;background:var(--s2);font-weight:600;font-size:14px;color:var(--mut)}.mmenu .mlang a.on{background:var(--mint);color:var(--onm)}
-.appbtn{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.appbtn:hover{background:var(--s2)}.appbtn svg{width:18px;height:18px;color:var(--mint)}
-.mmenu .mapp{display:flex;align-items:center;gap:10px;color:var(--mint);font-weight:600}.mmenu .mapp svg{width:20px;height:20px}
-@media(max-width:900px){.appbtn{display:none}}
-.mhead{display:block!important;margin-bottom:22px}.minfo h1{margin-top:2px}@media(max-width:900px){.mhead{margin-bottom:16px}}</style></head><body>
-<div id="app"></div><div id="gate" class="ov hidden"></div><div id="modal" class="ov hidden"></div>
+.appbtn{display:flex;align-items:center;gap:8px;height:42px;white-space:nowrap;flex-shrink:0;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.appbtn:hover{background:var(--s2)}.appbtn svg{width:18px;height:18px;color:var(--mt)}
+.mmenu .mapp{display:flex;align-items:center;gap:10px;color:var(--mt);font-weight:600}.mmenu .mapp svg{width:20px;height:20px}
+.appico{display:none}
+@media(max-width:900px){.appbtn{display:none}.appico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mt);box-shadow:inset 0 0 0 1.5px rgba(176,138,216,.45)}.appico svg{width:19px;height:19px}}
+@media(min-width:901px) and (max-width:1120px){nav{display:none}.lang{display:none}.burger{display:grid}.appbtn{display:none}.appico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mt);box-shadow:inset 0 0 0 1.5px rgba(176,138,216,.45)}.appico svg{width:19px;height:19px}}
+.mhead{display:block!important;margin-bottom:22px}.minfo h1{margin-top:2px}@media(max-width:900px){.mhead{margin-bottom:16px}}</style><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1133848199634230');
+fbq('track', 'PageView');
+</script>
+
+<!-- End Meta Pixel Code -->
+<style id="v2">
+.stps2{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}.stps2 li{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mut)}.stps2 span{height:4px;border-radius:2px;background:#2c3c46}.stps2 em{font-style:normal}.stps2 li.dn span,.stps2 li.on span{background:var(--mt)}.stps2 li.dn,.stps2 li.on{color:var(--mt)}.stps2 li.on{font-weight:600}
+.dcards{display:grid;gap:10px;margin:0 0 8px}.dc{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);cursor:pointer}.dc.on{background:var(--s2);box-shadow:inset 0 0 0 2px var(--mt)}.dc .rd{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #5c6e78;flex:none;display:grid;place-items:center}.dc.on .rd{box-shadow:inset 0 0 0 2px var(--mt)}.dc.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--mt)}.dc b{display:block;font-size:16px}.dc small{display:block;font-size:13px;color:var(--mut)}
+.dmas{display:block;width:132px;height:132px;border-radius:30px;object-fit:cover;margin:0 auto 22px;box-shadow:0 0 60px rgba(176,138,216,.3)}
+.fvh{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}.fvh h2{font-size:19px}.fvh span{font-size:14px;color:var(--mut)}.fvh b{color:var(--text)}
+.fv.out{opacity:.6}.fv.out .qty{display:none}.fv .fn small{color:#8fa09e}
+.qty{background:#14222a;border-radius:14px;padding:3px}.qty button{border-radius:11px}.qty button[data-act="inc"],.fv.has .qty button[data-act="inc"]{background:var(--mint);color:var(--onm)}
+.stk{display:none}
+@media(max-width:900px){
+.fvs{background:var(--s1);border-radius:22px;padding:2px 14px;gap:0}.fv{background:transparent!important;border-radius:0;padding:8px 0;min-height:62px;box-shadow:none!important}.fv+.fv{border-top:1px solid var(--line)}.fv.has .fn span{font-weight:600}
+.stk{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:14px;padding:12px 16px max(16px,env(safe-area-inset-bottom));background:#0c1418;border-top:1px solid var(--line)}.stk small{display:block;font-size:12px;color:var(--mut);line-height:1.2}.stk b{font:700 21px/1.2 Poppins,sans-serif}.stk .btn{flex:1;min-height:54px;border-radius:16px}.stk{flex-wrap:wrap}.stk .up{flex:0 0 100%;margin:0 0 2px;padding:10px 14px;font-size:14px;line-height:1.4}.hm{display:none!important}.wrap.stkpad{padding-bottom:170px}
+}
+</style>
+<style id="light">
+:root{--bg:#f7f5fb;--s1:#ffffff;--s2:#efeaf7;--line:rgba(28,23,38,.11);--text:#1c1726;--mut:#5f5a6d;--mt:#6a3f94;--lilac:#5b3584}
+.hdr{background:rgba(247,245,251,.9)}
+.ct-lbl b{color:#fff}
+.btn.ghost,.appbtn{box-shadow:inset 0 0 0 1.5px rgba(28,23,38,.28)}
+.hero::after{background:linear-gradient(90deg,rgba(247,245,251,.96) 0%,rgba(247,245,251,.62) 55%,rgba(247,245,251,.2) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+.htxt p{color:#3f3a4d}
+.hban img{box-shadow:0 18px 50px rgba(40,20,70,.25)}
+.hban .dots button{background:rgba(28,23,38,.25)}
+.ppill{background:rgba(115,72,157,.12);color:#4a2a70}
+.fn small,.fv .fn small{color:#6b6678}
+.fv.has .qty button{background:#e3daf0}
+.qty{background:#efeaf7}
+.gr+.gr,.ol{border-color:rgba(28,23,38,.09)}
+.up{background:linear-gradient(135deg,rgba(115,72,157,.13),rgba(115,72,157,.06));box-shadow:inset 0 0 0 1.5px rgba(115,72,157,.45);color:#2b2040}
+.up b,.cup b{color:#4a2a70}
+.cup{background:#fff;box-shadow:inset 0 0 0 1.5px #73489d,0 10px 30px rgba(40,20,70,.22);color:#2b2040}
+.tr3,.trust{color:#5f5a6d}
+.rv1{background:#f1edf8;color:#3f3a4d}.rv1 b{color:#1c1726}
+#f-kodpacz+.hint,.cod{background:rgba(115,72,157,.08);color:#4a2a70}
+label{color:#4a455a}
+input.in{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(28,23,38,.2)}input.in::placeholder{color:#8a8497}
+.ov{background:rgba(30,20,50,.55)}.ov.solid{background:#f7f5fb}
+.lang-card,.age-card,.dlg{box-shadow:0 30px 80px rgba(40,20,70,.28)}
+.stk{background:#fff;box-shadow:0 -6px 24px rgba(40,20,70,.1)}
+.dc{box-shadow:inset 0 0 0 1.5px rgba(28,23,38,.18)}.dc.on{box-shadow:inset 0 0 0 2px var(--mt)}.dc .rd{box-shadow:inset 0 0 0 2px #8a8497}.dc.on .rd{box-shadow:inset 0 0 0 2px var(--mt)}
+.stps2 span{background:#d9d2e6}
+.cbar{box-shadow:0 10px 30px rgba(40,20,70,.3)}
+.grp,.sum,.fv,.contact,.tier,.pbox,.rvs>*,.fm{box-shadow:0 1px 3px rgba(40,20,70,.08),inset 0 0 0 1px rgba(28,23,38,.06)}
+@media(max-width:900px){
+.hero::after{background:linear-gradient(180deg,rgba(247,245,251,.6),rgba(247,245,251,.93) 70%,var(--bg))}
+.fvs{box-shadow:0 1px 3px rgba(40,20,70,.08),inset 0 0 0 1px rgba(28,23,38,.06)}.fv{box-shadow:none!important}
+}
+</style>
+</head><body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1133848199634230&ev=PageView&noscript=1"
+/></noscript><div id="app"></div><div id="gate" class="ov hidden"></div><div id="modal" class="ov hidden"></div>
 <script>
 // ===== Snitch Shop — сайт (отдельный от мини-приложения) =====
 const MANAGER_USERNAME = 'SnitchShopManager';
+// WhatsApp для связи с клиентом. Впишите номер в международном формате без + и пробелов, например 48123456789.
+// Пока номер пустой, кнопка WhatsApp нигде не показывается.
+const WHATSAPP_NUMBER = '48796269304';
+const waDigits = String(WHATSAPP_NUMBER).replace(/\D/g, '');
+const waLink = (text) => waDigits.length >= 9 ? `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}` : '';
 const PROXY_URL = 'https://snitchshop-proxy.snitch-api.workers.dev';
 const BOT_USERNAME = 'snitchshop_pl_bot';   // впишем юзернейм нового бота — появится кнопка «Открыть в Telegram»
 const IS_DRAFT = /\/test\//.test(location.pathname) || location.protocol === 'file:';  // в черновике статистику не пишем
@@ -145,23 +218,24 @@ const T = {
  pl: {
   nav_catalog:'Katalog', nav_app:'Mini-aplikacja', nav_delivery:'Dostawa', nav_payment:'Płatność', nav_returns:'Zwrot i wymiana', nav_contact:'Kontakt', cart:'Koszyk',
   hero_h:'Vapy z dostawą<br>w całej Polsce', hero_p:'Liquidy, jednorazówki i pody. Im więcej bierzesz, tym taniej.',
-  open_catalog:'Zobacz katalog', mini_app:'Mini-aplikacja', chip1:'13 modeli', chip2:'271 smaków',
-  perk1:'Smart Cena', perk1s:'Im więcej sztuk, tym niższa cena', perk2:'Płatność przy odbiorze', perk2s:'Lub kryptowaluta', perk3:'Dostawa od 25 zł', perk3s:'', perk4:'Zwrot i wymiana', perk4s:'Zasady na stronie',
-  categories:'Kategorie', all_models:'Wszystkie modele', how:'Jak zamówić',
+  open_catalog:'Zobacz katalog',
+  perk1:'Smart Cena', perk1s:'Im więcej sztuk, tym niższa cena', perk2:'Płatność przy odbiorze', perk2s:'Lub kryptowaluta', perk3:'Dostawa od 25 zł', perk3s:'Paczkomat, Żabka lub kurier', perk4:'Zwrot i wymiana', perk4s:'Zasady na stronie',
+  categories:'Kategorie', how:'Jak zamówić', reviews:'Opinie klientów', nav_reviews:'Opinie',
   s1:'Wybierz smaki', s1s:'Dodaj produkty do koszyka — cena przeliczy się sama', s2:'Podaj dane dostawy', s2s:'Imię, telefon, Paczkomat, Żabka lub kurier', s3:'Napisz do menedżera', s3s:'Zamówienie jest zarezerwowane, menedżer potwierdza je w Telegramie',
-  tgapp:'Mini-aplikacja w Telegramie', tgapp_s:'Ten sam katalog w Telegramie — wygodniej z telefonu.', open_tg:'Otwórz w Telegramie', manager:'Menedżer', manager_s:'Pytania o dostępność, płatność i dostawę.',
-  home:'Strona główna', pick_model:'Wybierz model', models_n:n=>n===1?'model':n<5?'modele':'modeli', flavors_n:n=>n===1?'smak':n<5?'smaki':'smaków',
-  search:'Szukaj smaku', sale:'Promocja', out:'Wyprzedane', smart:'Smart Cena', pcs:'szt.', per_pcs:'zł/szt.', your_level:'Twój poziom',
-  cart_title:'Koszyk', cart_empty:'Koszyk pusty', cart_empty_sub:'Dodaj produkty z katalogu', positions:'Pozycji', discount:'Zniżka Smart Cena', total:'Razem', add_more:'Dodaj więcej', checkout:'Złóż zamówienie', pos_in_cart:'poz. w koszyku',
+  tg_q:'Otworzyć mini-aplikację w Telegramie?', tg_yes:'Tak', tg_no:'Nie',
+  tgapp:'Mini-aplikacja w Telegramie', open_tg:'Otwórz w Telegramie', manager:'Menedżer', manager_s:'Pytania o dostępność, płatność i dostawę.',
+  home:'Strona główna', promo_bar:'🎁 Prezent od menedżera', promo_btn:'Odbierz prezent', promo_until:'Akcja do', promo_pill:'🎁 Gwarantowany prezent za wiadomość', promo_t:'Gwarantowany prezent', promo_p:'Napisz do menedżera, wybierz liczbę od 1 do 10 i odbierz bonus na następne zamówienie.', promo_msg:'Cześć! Chcę odebrać mój gwarantowany prezent 🎁', models_n:n=>n===1?'model':n<5?'modele':'modeli',
+  search:'Szukaj smaku', sale:'Promocja', out:'Wyprzedane', smart:'Smart Cena', pcs:'szt.', per_pcs:'zł/szt.',
+  cart_title:'Koszyk', cart_empty:'Koszyk pusty', cart_empty_sub:'Dodaj produkty z katalogu', positions:'Pozycji', discount:'Zniżka Smart Cena', total:'Razem', add_more:'Dodaj więcej', checkout:'Złóż zamówienie',
   upsell:(n,p,s)=>`Dodaj jeszcze <b>${n} szt.</b> → cena <b>${p} zł/szt.</b>, zaoszczędzisz <b>${s} zł</b>`,
-  order_title:'Złożenie zamówienia', your_order:'Twoje zamówienie:', saving:'Oszczędność Smart Cena', pay_section:'Metoda płatności', pay_cod:'Pobranie', pay_crypto:'Kryptowaluta',
+  order_title:'Złożenie zamówienia', your_order:'Twoje zamówienie:', saving:'Oszczędność Smart Cena', pay_section:'Metoda płatności', pay_cod:'Pobranie', cod_note:'Płacisz kurierowi lub przy odbiorze — teraz nic nie płacisz.', tr_cod:'Płatność przy odbiorze', mw_h:'Ostatni krok', mw_p:'Aby zamówienie zostało zrealizowane, koniecznie napisz do menedżera w Telegramie.', mw_nt:'Nie masz Telegrama? Pobierz go i napisz do menedżera.', mw_dl:'Pobierz Telegram', mw_close:'Zamknij', mw_step1:'Zrób <u>screenshota</u> tego ekranu', mw_step2:'Pobierz Telegram i zarejestruj się', mw_step3:'Potwierdź zamówienie u menedżera:', mw_step4:'Bez potwierdzenia zamówienie zostanie anulowane w ciągu 24 godzin', tr_ship:'Dostawa od 25 zł · Paczkomat, Żabka, kurier', tr_ret:'Zwrot i wymiana na stronie', trust1:'Dane widzi tylko menedżer', trust2:'Menedżer potwierdzi zamówienie w Telegramie', pay_crypto:'Kryptowaluta',
   crypto_hint:'Po kliknięciu przycisku poniżej — napisz do menedżera, prześle dane do płatności i potwierdzi zamówienie.', recipient:'Dane odbiorcy', delivery_section:'Sposób dostawy',
-  lbl_name:'Imię i Nazwisko *', lbl_phone:'Telefon *', phone_hint:'Numer polski w formacie +48 xxx xxx xxx', lbl_city:'Miasto *', lbl_kodpacz:'Kod paczkomatu *', paczkomat_hint:'Znajdź kod na stronie InPost lub w aplikacji',
+  lbl_name:'Imię i Nazwisko *', lbl_phone:'Telefon *', phone_hint:'Numer polski w formacie +48 xxx xxx xxx', lbl_city:'Miasto *', lbl_kodpacz:'Kod paczkomatu (opcjonalnie)', paczkomat_hint:'Nie znasz kodu? Zostaw puste — menedżer pomoże wybrać paczkomat.',
   lbl_zabka:'Adres sklepu Żabka lub kod punktu *', zabka_hint:'Ulica i numer sklepu Żabka lub kod punktu InPost', lbl_zip:'Kod pocztowy *', lbl_street:'Ulica *', lbl_building:'Numer budynku *', lbl_flat:'Numer lokalu', lbl_flat_ph:'5 (opcjonalnie)',
-  d_paczkomat:'Paczkomat', d_zabka:'Żabka', d_kurier:'Kurier', delivery_cost:'Cena dostawy', total_to_pay:'Razem do zapłaty', confirm:'Potwierdź dane',
-  done_h:'Prawie gotowe!', done_cod:'Aby potwierdzić zamówienie, napisz do menedżera — sprawdzi wszystko i wyśle paczkę.', done_crypto:'Aby potwierdzić zamówienie i otrzymać dane do płatności, napisz do menedżera.', write_manager:'Napisz do menedżera', new_order:'Złóż nowe zamówienie',
+  d_paczkomat:'Paczkomat', d_zabka:'Żabka', d_kurier:'Kurier', st1:'Koszyk', st2:'Dane', st3:'Menedżer', chosen:'Wybrano', ds_paczkomat:'Odbiór osobisty w Paczkomacie', ds_zabka:'Odbiór osobisty w sklepie Żabka', ds_kurier:'Dostawa pod same drzwi', delivery_cost:'Cena dostawy', total_to_pay:'Razem do zapłaty', confirm:'Potwierdź dane',
+  done_h:'Prawie gotowe!', done_cod:'Aby potwierdzić zamówienie, napisz do menedżera — sprawdzi wszystko i wyśle paczkę.', done_crypto:'Aby potwierdzić zamówienie i otrzymać dane do płatności, napisz do menedżera.', write_manager:'Napisz do menedżera', write_wa:'Napisz na WhatsApp', new_order:'Złóż nowe zamówienie',
   pay:'Płatność', delivery:'Dostawa',
-  fill_required:'Proszę wypełnić wszystkie wymagane pola (*)', fill_phone:'Podaj poprawny numer telefonu', fill_kod:'Podaj Kod paczkomatu', fill_zabka:'Podaj adres sklepu Żabka lub kod punktu',
+  fill_required:'Proszę wypełnić wszystkie wymagane pola (*)', fill_zabka:'Podaj adres sklepu Żabka lub kod punktu',
   stock_limit_partial:'Niestety, nie mamy już tyle tego smaku.', stock_limit_zero:'Ten smak został wyprzedany.', stock_checkout_error:n=>`Niestety, produktu "${n}" zabrakło w takiej ilości. Zmniejsz liczbę i spróbuj ponownie.`,
   stock_order_failed:'Nie udało się złożyć zamówienia. Spróbuj ponownie.', stock_connection_error:'Błąd połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', max_limit:'Maksimum 200 sztuk w koszyku. Aby zamówić więcej, skontaktuj się z menedżerem.',
   info_h:'Dostawa, płatność, zwrot', info_s:'Najważniejsze informacje w jednym miejscu',
@@ -169,29 +243,30 @@ const T = {
   i_pay_courier:'Przy dostawie kurierem:', i_pay_pickup:'Przy odbiorze (Paczkomat/Żabka):', i_pay_crypto:'Przedpłata kryptowalutą:',
   i_ret1:'1. Napisz menedżerowi na Telegramie i opisz problem.', i_ret2:'2. Wyślij zdjęcie lub wideo pokazujące wadę produktu.',
   foot_about:'Dostawa w Polsce: Paczkomat InPost, Żabka, kurier.<br>Zamówienie potwierdza menedżer w Telegramie.', foot_info:'Informacje', foot_contact:'Kontakt', foot_age:'Strona tylko dla osób pełnoletnich (18+).',
-  age_title:'Czy masz ukończone 18 lat?', age_text:'Produkty zawierają nikotynę, która uzależnia. Sprzedaż tylko osobom pełnoletnim.', age_yes:'Tak, mam 18+', age_no:'Nie', sorry:'Przykro nam', sorry_text:'Strona tylko dla osób pełnoletnich.', pick_lang:'Wybierz język', ok:'OK',
-  msg_greeting:'Dzień dobry, proszę o potwierdzenie zamówienia', order_word:'ZAMÓWIENIE', price_word:'CENA', lang_btn:'RU', from:'od', tab_hit:'Hit',
+  age_title:'Czy masz ukończone 18 lat?', age_yes:'Tak, mam 18+', age_no:'Nie', sorry:'Przykro nam', sorry_text:'Strona tylko dla osób pełnoletnich.', ok:'OK',
+  msg_greeting:'Dzień dobry, proszę o potwierdzenie zamówienia', from:'od',
  },
  ru: {
   nav_catalog:'Каталог', nav_app:'Мини-приложение', nav_delivery:'Доставка', nav_payment:'Оплата', nav_returns:'Возврат и замена', nav_contact:'Контакты', cart:'Корзина',
   hero_h:'Вейпы с доставкой<br>по всей Польше', hero_p:'Жидкости, одноразки и поды. Чем больше берёшь, тем дешевле.',
-  open_catalog:'Открыть каталог', mini_app:'Мини-приложение', chip1:'13 моделей', chip2:'271 вкус',
-  perk1:'Smart Cena', perk1s:'Чем больше штук, тем ниже цена', perk2:'Оплата при получении', perk2s:'Или криптовалюта', perk3:'Доставка от 25 zł', perk3s:'', perk4:'Возврат и замена', perk4s:'Условия на странице',
-  categories:'Категории', all_models:'Все модели', how:'Как заказать',
+  open_catalog:'Открыть каталог',
+  perk1:'Smart Cena', perk1s:'Чем больше штук, тем ниже цена', perk2:'Оплата при получении', perk2s:'Или криптовалюта', perk3:'Доставка от 25 zł', perk3s:'Paczkomat, Żabka или курьер', perk4:'Возврат и замена', perk4s:'Условия на странице',
+  categories:'Категории', how:'Как заказать', reviews:'Отзывы клиентов', nav_reviews:'Отзывы',
   s1:'Выберите вкусы', s1s:'Добавьте товары в корзину, цена пересчитается сама', s2:'Заполните доставку', s2s:'Имя, телефон, Paczkomat, Żabka или курьер', s3:'Напишите менеджеру', s3s:'Заказ резервируется, менеджер подтверждает в Telegram',
-  tgapp:'Мини-приложение в Telegram', tgapp_s:'Тот же каталог внутри Telegram — быстрее с телефона.', open_tg:'Открыть в Telegram', manager:'Менеджер', manager_s:'Вопросы по наличию, оплате и доставке.',
-  home:'Главная', pick_model:'Выберите модель', models_n:n=>n===1?'модель':n<5?'модели':'моделей', flavors_n:n=>n===1?'вкус':n<5?'вкуса':'вкусов',
-  search:'Поиск по вкусам', sale:'Акция', out:'Нет в наличии', smart:'Smart Cena', pcs:'шт.', per_pcs:'zł/шт.', your_level:'Ваш уровень',
-  cart_title:'Корзина', cart_empty:'Корзина пуста', cart_empty_sub:'Добавьте товары из каталога', positions:'Позиций', discount:'Скидка Smart Cena', total:'Итого', add_more:'Добавить ещё', checkout:'Оформить заказ', pos_in_cart:'поз. в корзине',
+  tg_q:'Открыть мини-приложение в Telegram?', tg_yes:'Да', tg_no:'Нет',
+  tgapp:'Мини-приложение в Telegram', open_tg:'Открыть в Telegram', manager:'Менеджер', manager_s:'Вопросы по наличию, оплате и доставке.',
+  home:'Главная', promo_bar:'🎁 Подарок от менеджера', promo_btn:'Получить подарок', promo_until:'Акция до', promo_pill:'🎁 Гарантированный подарок за сообщение', promo_t:'Гарантированный подарок', promo_p:'Напиши менеджеру, выбери число от 1 до 10 и получи бонус на следующий заказ.', promo_msg:'Привет! Хочу забрать свой гарантированный подарок 🎁', models_n:n=>n===1?'модель':n<5?'модели':'моделей',
+  search:'Поиск по вкусам', sale:'Акция', out:'Нет в наличии', smart:'Smart Cena', pcs:'шт.', per_pcs:'zł/шт.',
+  cart_title:'Корзина', cart_empty:'Корзина пуста', cart_empty_sub:'Добавьте товары из каталога', positions:'Позиций', discount:'Скидка Smart Cena', total:'Итого', add_more:'Добавить ещё', checkout:'Оформить заказ',
   upsell:(n,p,s)=>`Добавьте ещё <b>${n} шт.</b> → цена <b>${p} zł/шт.</b>, сэкономите <b>${s} zł</b>`,
-  order_title:'Оформление заказа', your_order:'Ваш заказ:', saving:'Экономия Smart Cena', pay_section:'Способ оплаты', pay_cod:'Оплата при получении', pay_crypto:'Криптовалюта',
+  order_title:'Оформление заказа', your_order:'Ваш заказ:', saving:'Экономия Smart Cena', pay_section:'Способ оплаты', pay_cod:'Оплата при получении', cod_note:'Платите курьеру или при получении — сейчас ничего платить не нужно.', tr_cod:'Оплата при получении', mw_h:'Последний шаг', mw_p:'Чтобы заказ был выполнен, обязательно напишите менеджеру в Telegram.', mw_nt:'Нет Telegram? Скачайте его и напишите менеджеру.', mw_dl:'Скачать Telegram', mw_close:'Закрыть', mw_step1:'Сделай <u>скриншот</u> этого экрана', mw_step2:'Скачай Telegram и зарегистрируйся', mw_step3:'Подтверди заказ у менеджера:', mw_step4:'Без подтверждения заказ будет аннулирован через 24 часа', tr_ship:'Доставка от 25 zł · Paczkomat, Żabka, курьер', tr_ret:'Возврат и обмен — правила на сайте', trust1:'Данные видит только менеджер', trust2:'Менеджер подтвердит заказ в Telegram', pay_crypto:'Криптовалюта',
   crypto_hint:'После нажатия кнопки ниже напишите менеджеру — он пришлёт данные для оплаты и подтвердит заказ.', recipient:'Данные получателя', delivery_section:'Способ доставки',
-  lbl_name:'Имя и фамилия *', lbl_phone:'Телефон *', phone_hint:'Польский номер в формате +48 xxx xxx xxx', lbl_city:'Город *', lbl_kodpacz:'Код пачкомата *', paczkomat_hint:'Найдите код на сайте InPost или в приложении',
+  lbl_name:'Имя и фамилия *', lbl_phone:'Телефон *', phone_hint:'Польский номер в формате +48 xxx xxx xxx', lbl_city:'Город *', lbl_kodpacz:'Код пачкомата (необязательно)', paczkomat_hint:'Не знаете код? Оставьте пустым — менеджер поможет выбрать пачкомат.',
   lbl_zabka:'Адрес магазина Żabka или код пункта *', zabka_hint:'Улица и номер магазина Żabka или код пункта InPost', lbl_zip:'Почтовый индекс *', lbl_street:'Улица *', lbl_building:'Номер дома *', lbl_flat:'Номер квартиры', lbl_flat_ph:'5 (необязательно)',
-  d_paczkomat:'Paczkomat', d_zabka:'Żabka', d_kurier:'Курьер', delivery_cost:'Стоимость доставки', total_to_pay:'Итого к оплате', confirm:'Подтвердить данные',
-  done_h:'Почти готово!', done_cod:'Чтобы подтвердить заказ, напишите менеджеру — он всё проверит и отправит посылку.', done_crypto:'Чтобы подтвердить заказ и получить данные для оплаты, напишите менеджеру.', write_manager:'Написать менеджеру', new_order:'Оформить новый заказ',
+  d_paczkomat:'Paczkomat', d_zabka:'Żabka', d_kurier:'Курьер', st1:'Корзина', st2:'Данные', st3:'Менеджер', chosen:'Выбрано', ds_paczkomat:'Самовывоз из Paczkomat', ds_zabka:'Самовывоз из магазина Żabka', ds_kurier:'Доставка прямо к двери', delivery_cost:'Стоимость доставки', total_to_pay:'Итого к оплате', confirm:'Подтвердить данные',
+  done_h:'Почти готово!', done_cod:'Чтобы подтвердить заказ, напишите менеджеру — он всё проверит и отправит посылку.', done_crypto:'Чтобы подтвердить заказ и получить данные для оплаты, напишите менеджеру.', write_manager:'Написать менеджеру', write_wa:'Написать в WhatsApp', new_order:'Оформить новый заказ',
   pay:'Оплата', delivery:'Доставка',
-  fill_required:'Пожалуйста, заполните все обязательные поля (*)', fill_phone:'Укажите корректный номер телефона', fill_kod:'Укажите код пачкомата', fill_zabka:'Укажите адрес магазина Żabka или код пункта',
+  fill_required:'Пожалуйста, заполните все обязательные поля (*)', fill_zabka:'Укажите адрес магазина Żabka или код пункта',
   stock_limit_partial:'Больше этого вкуса, к сожалению, нет в наличии.', stock_limit_zero:'Этот вкус временно закончился.', stock_checkout_error:n=>`К сожалению, товара "${n}" уже не хватает в нужном количестве. Уменьшите количество и попробуйте снова.`,
   stock_order_failed:'Не удалось оформить заказ. Попробуйте ещё раз.', stock_connection_error:'Ошибка соединения с сервером. Проверьте интернет и попробуйте снова.', max_limit:'Максимум 200 штук в корзине. Для большего количества напишите менеджеру.',
   info_h:'Доставка, оплата, возврат', info_s:'Самое важное в одном месте',
@@ -199,13 +274,21 @@ const T = {
   i_pay_courier:'При доставке курьером:', i_pay_pickup:'При самовывозе (Paczkomat/Żabka):', i_pay_crypto:'Предоплата криптовалютой:',
   i_ret1:'1. Напиши менеджеру в Telegram и опиши проблему.', i_ret2:'2. Отправь фото или видео, показывающее дефект товара.',
   foot_about:'Доставка по Польше: InPost Paczkomat, Żabka, курьер.<br>Заказ подтверждает менеджер в Telegram.', foot_info:'Информация', foot_contact:'Связь', foot_age:'Сайт только для лиц старше 18 лет.',
-  age_title:'Вам есть 18 лет?', age_text:'Товары содержат никотин, вызывающий привыкание. Продажа только лицам старше 18 лет.', age_yes:'Да, мне 18+', age_no:'Нет', sorry:'Сожалеем', sorry_text:'Сайт только для лиц старше 18 лет.', pick_lang:'Выберите язык', ok:'OK',
-  msg_greeting:'Dzień dobry, proszę o potwierdzenie zamówienia', order_word:'ЗАКАЗ', price_word:'CENA', lang_btn:'PL', from:'от', tab_hit:'Хит',
+  age_title:'Вам есть 18 лет?', age_yes:'Да, мне 18+', age_no:'Нет', sorry:'Сожалеем', sorry_text:'Сайт только для лиц старше 18 лет.', ok:'OK',
+  msg_greeting:'Dzień dobry, proszę o potwierdzenie zamówienia', from:'от',
  }
 };
 let lang = 'pl';
 try { lang = localStorage.getItem('vl_lang') || ''; } catch(e) {}
 const hasLang = lang === 'pl' || lang === 'ru'; if (!hasLang) lang = 'pl';
+// ---------- временная акция (выключить: on:false; сама пропадёт после даты until) ----------
+const PROMO = { on: true, until: '2026-11-20' };
+const promoOn = () => PROMO.on && new Date() <= new Date(PROMO.until + 'T23:59:59');
+const promoLink = () => `https://t.me/${MANAGER_USERNAME}?text=${encodeURIComponent(t('promo_msg'))}`;
+const promoDate = () => { const p = PROMO.until.split('-'); return p[2] + '.' + p[1]; };
+const promoBar = () => promoOn() ? `<div class="pbar"><span>${t('promo_bar')}<small>${t('promo_until')} ${promoDate()}</small></span><a href="${promoLink()}" target="_blank" rel="noopener" data-act="mgr">${t('promo_btn')}</a></div>` : '';
+const promoPill = () => promoOn() ? `<div class="ppill">${t('promo_pill')}</div>` : '';
+const promoBox = () => promoOn() ? `<div class="pbox"><b>${t('promo_t')}</b><p>${t('promo_p')} <small>(${t('promo_until')} ${promoDate()})</small></p><a class="btn" href="${promoLink()}" target="_blank" rel="noopener" data-act="mgr">${t('promo_btn')}</a></div>` : '';
 const t = (k, ...a) => { const v = (T[lang][k] ?? T.pl[k] ?? k); return typeof v === 'function' ? v(...a) : v; };
 const catName = c => lang === 'pl' && c.name_pl ? c.name_pl : c.name;
 
@@ -506,6 +589,12 @@ const catalog = [
     img: 'images/cat-disposable.webp',
     models: [
       {
+        id: 'elfbc45k',
+        name: 'Elf Bar BC 45k',
+        img: 'images/model-bc45k.webp',
+        flavors: ['Blackberry Lemonade','Blackcurrant Grape','Blue Razz Ice','Cherry Peach Soda','Double Mint','Grapefruit Green Tea','Kiwi Pineapple Peach','Lemon Lime','Pear Soda','Pomegranate Burst','Pomegranate Raspberry Lime','Red Raspberry Strawberry','Sour Apple Kiwi','Strawberry Grapefruit','Watermelon Ice']
+      },
+      {
         id: 'elfd3',
         name: 'Elf Bar D3 25k',
         img: 'images/model-d3.webp',
@@ -513,22 +602,16 @@ const catalog = [
         flavors: ['Alpine mint','Apple peach','Blackberry cranberry','Blackberry pomegrn cherry','Blue razz ice','Blueberry ice','Blueberry raspberry','Double apple','Grape cherry','Grape ice','Grape mint','Kiwi passion fruit guava','Kiwi pineapple ice','Lemon lime','Mango peach watermelon','Peach berry','Peach ice','Pineapple mango ice','Strawb raspberry cherry','Strawberry grape','Strawberry ice','Strawberry watermelon','Vmt','Watermelon bubblegum','Watermelon ice','Watermelon lemon']
       },
       {
-        id: 'elfmoon',
-        name: 'Elf Bar Moon 40K',
-        img: 'images/model-moon.webp',
-        flavors: ['Blue razz ice','Cherry Watermelon','Grape Ice','Grape Raspberry','Kiwi passion fruit guava','Lemon lime','Lime Cola','Mango Peach Watermelon','Miami mint','Peach ice','Pomegranate Burst','Watermelon Ice']
+        id: 'dojo',
+        name: 'Vaporesso Dojo Sphere 40k',
+        img: 'images/model-dojo.webp',
+        flavors: ['Blue Razz Ice','Blueberry Watermelon','Fcuking Fab','Frozen Banana','Georgia Peach','Hawaii Dream','Juicy Grape','Miami Mint','Pink Lemonade','Sour Gush','Strawberry banana','Strawberry Ice','Watermelon Ice','White Gummy']
       },
       {
         id: 'lushking',
         name: 'Lush King 40k',
         img: 'images/model-lush.webp',
         flavors: ['Black Currant Pineapple','Black Grape Ice','Blue Razz Ice','Cactus Lime','Cherry Burst','Cucumber Lime','Milky Oolong','Mountain Mint','Pomegranate Burst','Sour Apple ice','Sour Pineapple Ice','Sour Strawberry Dragonfruit','Starfruit Grape','Tropical Mango','Watermelon ice']
-      },
-      {
-        id: 'elfbc45k',
-        name: 'Elf Bar BC 45k',
-        img: 'images/model-bc45k.webp',
-        flavors: ['Blackberry Lemonade','Blackcurrant Grape','Blue Razz Ice','Cherry Peach Soda','Double Mint','Grapefruit Green Tea','Kiwi Pineapple Peach','Lemon Lime','Pear Soda','Pomegranate Burst','Pomegranate Raspberry Lime','Red Raspberry Strawberry','Sour Apple Kiwi','Strawberry Grapefruit','Watermelon Ice']
       },
       {
         id: 'maskking',
@@ -538,10 +621,10 @@ const catalog = [
         flavors: ['Alaska Ice','Banana Taffy Freeze','Black Ice Dragonfruit','Blue Razz Ice','Cheesecake','Frozen Pina Colada','Fruity Cool Strawberry','Grape Slush','Juicy Peach Ice','Mexico Mango','Miami Mint','Omg B Burst','Sour Apple Ice','Sour Triple Berry','Strawberry B-Burst','Strawberry Watermelon','Triple Cherry','Watermelon Ice','White Gummy Ice','Wild Cherry Slush','Zesty Grapefruit']
       },
       {
-        id: 'dojo',
-        name: 'Vaporesso Dojo Sphere 40k',
-        img: 'images/model-dojo.webp',
-        flavors: ['Blue Razz Ice','Blueberry Watermelon','Fcuking Fab','Frozen Banana','Georgia Peach','Hawaii Dream','Juicy Grape','Miami Mint','Pink Lemonade','Sour Gush','Strawberry banana','Strawberry Ice','Watermelon Ice','White Gummy']
+        id: 'elfmoon',
+        name: 'Elf Bar Moon 40K',
+        img: 'images/model-moon.webp',
+        flavors: ['Blue razz ice','Cherry Watermelon','Grape Ice','Grape Raspberry','Kiwi passion fruit guava','Lemon lime','Lime Cola','Mango Peach Watermelon','Miami mint','Peach ice','Pomegranate Burst','Watermelon Ice']
       }
     ]
   },
@@ -631,8 +714,6 @@ function tiersOf(catId, m) {
   const below = s.below || Infinity;
   return base.map(([q,p]) => q >= below ? [q,p] : [q, Math.max(0, s.percent ? Math.round(p*(1-s.percent/100)) : p-(s.off||0))]);
 }
-const modelMax = (cat, m) => { const x = baseTiersOf(cat.id, m); return x.length ? x[0][1] : 0; };
-catalog.forEach(cat => { cat.models = cat.models.map((m,i)=>({m,i})).sort((a,b)=>(modelMax(cat,b.m)-modelMax(cat,a.m))||(a.i-b.i)).map(x=>x.m); });
 const findModel = id => { for (const c of catalog) { const m = c.models.find(x => x.id === id); if (m) return { cat: c, m }; } return null; };
 function priceText(cat, m) {
   const tt = tiersOf(cat.id, m); if (!tt.length) return '';
@@ -676,39 +757,56 @@ function upsell() {
 }
 // ---------- склад ----------
 let stockCache = {};
+let stockLoadedAt = 0; // когда последний раз получили остатки (мс)
+// Обновляет кэш и перерисовывает страницу модели только если цифры реально изменились (чтобы ничего не мигало)
+function setStock(map, skus) {
+  let changed = false;
+  skus.forEach(sku => { const q = map[sku] ?? 0; if (stockCache[sku] !== q) { stockCache[sku] = q; changed = true; } });
+  if (changed && route().page === 'model') renderPage();
+}
+// Остатки ВСЕХ товаров одним быстрым запросом — при входе и потом раз в минуту,
+// чтобы к моменту открытия модели данные уже были и вкусы не «прыгали».
+async function preloadStock() {
+  try {
+    const r = await fetch(`${PROXY_URL}/stock-all`); if (!r.ok) return;
+    const d = await r.json(); if (!d.results) return;
+    stockLoadedAt = Date.now();
+    setStock(d.results, Object.values(SKU_MAP));
+  } catch(e) {}
+}
 async function loadStock(model) {
   const skus = model.flavors.map(f => SKU_MAP[model.id + '::' + f]).filter(Boolean); if (!skus.length) return;
+  if (Date.now() - stockLoadedAt < 60000 && skus.every(s => s in stockCache)) return; // данные свежие, страница уже нарисована из кэша
   try {
     const r = await fetch(`${PROXY_URL}/stock-bulk?skus=${encodeURIComponent(skus.join(','))}`), d = await r.json();
-    Object.assign(stockCache, d.results || {});
-    if (route().page === 'model') renderPage();
+    if (!r.ok || !d.results) return;
+    setStock(d.results, skus);
   } catch(e) {}
+}
+setInterval(() => { if (!document.hidden) preloadStock(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - stockLoadedAt > 60000) preloadStock(); });
+// Порядок вкусов: сначала в наличии (по алфавиту), потом распроданные (тоже по алфавиту)
+function flavorsInOrder(m) {
+  const isOut = n => { const k = m.id + '::' + n, sku = SKU_MAP[k]; return !!sku && (sku in stockCache) && stockCache[sku] <= 0; };
+  const abc = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true });
+  return m.flavors.slice().sort((a, b) => (isOut(a) - isOut(b)) || abc(a, b));
 }
 const stockOf = key => { const sku = SKU_MAP[key]; return sku && (sku in stockCache) ? stockCache[sku] : null; };
 function nameOf(sku) { const it = Object.values(cart).find(i => SKU_MAP[i.key] === sku); return it ? `${it.modelName} ${it.flavor}` : sku; }
-async function checkStock() {
-  const need = {}; Object.values(cart).forEach(i => { const s = SKU_MAP[i.key]; if (s) need[s] = (need[s]||0) + i.qty; });
-  const skus = Object.keys(need); if (!skus.length) return { ok: true };
-  try {
-    const r = await fetch(`${PROXY_URL}/stock-bulk?skus=${encodeURIComponent(skus.join(','))}`), d = await r.json();
-    if (!r.ok || !d.results) return { ok:false, message:t('stock_connection_error') };
-    for (const s of skus) if ((d.results[s] ?? 0) < need[s]) return { ok:false, message:t('stock_checkout_error', nameOf(s)) };
-    return { ok: true };
-  } catch(e) { return { ok:false, message:t('stock_connection_error') }; }
-}
 async function createOrder() {
   const T_ = pricingQty();
   const products = Object.values(cart).filter(i => SKU_MAP[i.key]).map(i => ({ name:`${i.modelName} ${i.flavor}`, sku:SKU_MAP[i.key], quantity:i.qty, price:unitPrice(i,T_) }));
   if (!products.length) return { ok: true };
   try {
-    const r = await fetch(`${PROXY_URL}/order`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ buyer: pending.buyer, shipping: pending.shipping, products, campaign: getCampaign(), uid: getUid() }) });
+    const r = await fetch(`${PROXY_URL}/order`, { method:'POST', keepalive: true, headers:{'Content-Type':'application/json'}, body: JSON.stringify({ buyer: pending.buyer, shipping: pending.shipping, comment: pending.msg || '', products, campaign: getCampaign(), uid: getUid() }) });
     const d = await r.json();
-    if (!r.ok) return { ok:false, message: d.error === 'insufficient_stock' ? t('stock_checkout_error', nameOf(d.sku)) : t('stock_order_failed') };
+    if (!r.ok) return { ok:false, stockSku: d.error === 'insufficient_stock' ? d.sku : null, message: t('stock_order_failed') };
     return { ok: true };
   } catch(e) { return { ok:false, message:t('stock_connection_error') }; }
 }
 // ---------- статистика ----------
 function readCampaign() { try { const q = new URLSearchParams(location.search); const p = q.get('c') || q.get('utm_campaign') || q.get('campaign') || ''; return /^[A-Za-z0-9_-]{1,64}$/.test(p) ? p : ''; } catch(e) { return ''; } }
+function tgAppUrl() { if (!BOT_USERNAME) return ''; const c = getCampaign(); return `https://t.me/${BOT_USERNAME}/app` + (c && c !== 'direct' && c !== 'mailing' ? '?startapp=' + encodeURIComponent(c) : ''); }
 const SESSION_CAMPAIGN = readCampaign(), FROM_MAILING = SESSION_CAMPAIGN === 'mailing';
 if (SESSION_CAMPAIGN && !FROM_MAILING) { try { localStorage.setItem('sh_campaign', SESSION_CAMPAIGN + '|' + Date.now()); } catch(e) {} }
 function getCampaign() {
@@ -719,12 +817,15 @@ function getCampaign() {
 let _mu = null;
 function getUid() { try { let u = localStorage.getItem('sh_uid'); if (!u) { u = 'w' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); localStorage.setItem('sh_uid', u); } return u; } catch(e) { return _mu || (_mu = 'm' + Math.random().toString(36).slice(2,10)); } }
 const ageOk = () => { try { return localStorage.getItem('sh_age18') === '1'; } catch(e) { return _ageMem; } }; let _ageMem = false;
+// режим владельца: открой сайт один раз со ссылкой ?me=1 — твои визиты не считаются (?me=0 выключает)
+try { const _m = new URLSearchParams(location.search).get('me'); if (_m === '1') localStorage.setItem('sh_owner', '1'); else if (_m === '0') localStorage.removeItem('sh_owner'); } catch(e) {}
+const IS_OWNER = (() => { try { return localStorage.getItem('sh_owner') === '1'; } catch(e) { return false; } })();
 function track(event, extra) {
-  if (IS_DRAFT || IS_BOT || FROM_MAILING || !ageOk()) return;
-  try { fetch(`${PROXY_URL}/track`, { method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body: JSON.stringify({ event, campaign: getCampaign(), uid: getUid(), meta: JSON.stringify(Object.assign({ src:'web' }, extra || {})).slice(0,300) }), keepalive:true }).catch(()=>{}); } catch(e) {}
+  if (IS_DRAFT || IS_BOT || FROM_MAILING || IS_OWNER || !ageOk()) return;
+  try { fetch(`${PROXY_URL}/track`, { method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body: JSON.stringify({ event, campaign: getCampaign(), uid: getUid(), meta: JSON.stringify(Object.assign({ src:'site' }, extra || {})).slice(0,300) }), keepalive:true }).catch(()=>{}); } catch(e) {}
 }
 // ---------- иконки ----------
-const IC = {cart:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',tg:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/>',user:'<path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',minus:'<path d="M6 12h12"/>',plus:'<path d="M12 6v12M6 12h12"/>',search:'<path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4-4"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 6l-6 6 6 6"/>'};
+const IC = {wa:'<path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.3-1.3-2-1-.9.7a4 4 0 0 1-1.8-1.8l.7-.9-1-2z"/>',cart:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',tg:'<path transform="translate(-.6 .5)" d="M21 4 3 11l6 2 2 6 3-4 5 4z"/>',user:'<path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',minus:'<path d="M6 12h12"/>',plus:'<path d="M12 6v12M6 12h12"/>',search:'<path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4-4"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 6l-6 6 6 6"/>'};
 const ico = (k, st='') => `<svg viewBox="0 0 24 24" ${st?`style="${st}"`:''}>${IC[k]}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const imgTag = (src, alt='') => `<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.style.visibility='hidden'">`;
@@ -734,7 +835,19 @@ function route() {
   return { page: p[0] || 'home', a: decodeURIComponent(p[1] || ''), b: p[2] || '' };
 }
 const go = h => { location.hash = h; };
-let pending = null, orderCreated = false, busy = false, payMethod = 'cod', delivery = 'paczkomat', flavorFilter = '';
+let homeCat = null, _toSec = '', _infoSel = '';
+const REVIEWS = [
+  // Настоящие отзывы клиентов, тексты без правок (опечатки сохранены намеренно).
+  // Поля: name, city, date (по желанию), text_pl / text_ru, img (скриншот).
+  { name: "ToMaSz", text_pl: "mega szybka dostawa i ceny duzo nizsze niz w innych aklepach, polecam" },
+  { name: "Marta S", text_pl: "Wszystko bardzo dobrze. Tak jak napisane z dostawą wszystko bardzo szybko przychodzi. A w razie jakiś wątpliwości admin bardzo szybko odpisuje" },
+  { name: "Adam M", text_pl: "polecam , bylem sceptycznie nastawiony ale wszystko cacy Xd" },
+  { name: "Agata M", text_pl: "Duży wybór i przystępne ceny. Bardzo szybka i prosta dostawa, dokładnie zapakowany produkt. Polecam;-)" },
+  { name: "Michał R", text_pl: "Ekspresowa wysyłka, bardzo duża dostępność i asortyment - bardzo polecam!" },
+  { name: "Iga P", text_pl: "Naprawdę polecam, dostawa w jeden dzień bezpieczna. Smak świetny. Polecaaam" },
+  { name: "Piotrek C", text_pl: "Bardzo duży asortyment, serdecznie polecam Snitcha, szybko wysyłka, dobry kontakt z Panią , napewno będę stałym klientem" }
+];
+let pending = null, orderCreated = false, lastSig = '', submitTracked = false, busy = false, payMethod = 'cod', delivery = 'paczkomat';
 const form = {};   // значения полей формы
 // ---------- шаблоны ----------
 function groupCart() {
@@ -748,35 +861,44 @@ function groupCart() {
 const back = (href, label) => `<a class="back" href="${href}">${ico('back')}<span>${label}</span></a>`;
 function header(r) {
   const on = c => c ? 'on' : '';
-  const appUrl = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}/app` : '';
+  const appUrl = tgAppUrl();
   const appLink = appUrl ? `<a class="appbtn" href="${appUrl}" target="_blank" rel="noopener" data-act="tgapp">${ico('tg')}<span>${t('nav_app')}</span></a>` : '';
+  const appIco = appUrl ? `<a class="appico" href="${appUrl}" target="_blank" rel="noopener" data-act="tgapp" aria-label="${t('nav_app')}">${ico('tg')}</a>` : '';
   const appItem = appUrl ? `<a class="mapp" href="${appUrl}" target="_blank" rel="noopener" data-act="tgapp">${ico('tg')}${t('nav_app')}</a>` : '';
   return `<header class="hdr"><div class="wrap hd"><a class="logo" href="#/">${imgTag('images/logo-icon.webp')}<span>Snitch Shop</span></a>
-  <nav><a class="${on(r.page==='home'||r.page==='cat'||r.page==='model')}" href="#/">${t('nav_catalog')}</a><a href="#/info/d">${t('nav_delivery')}</a><a href="#/info/p">${t('nav_payment')}</a><a href="#/info/z">${t('nav_returns')}</a><a href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr">${t('nav_contact')}</a></nav><span class="sp"></span>
-  <a class="lang" data-act="lang" role="button" tabindex="0">${lang==='pl'?'PL':'RU'}<i>/</i>${lang==='pl'?'RU':'PL'}</a>${appLink}<a class="cartbtn" href="#/cart">${ico('cart')}<span class="ct">${t('cart')}</span>${cartCount()?`<b class="cnt">${cartCount()}</b>`:''}</a><a class="burger" data-act="menu" role="button" tabindex="0" aria-label="Menu">${ico('menu')}</a></div>
-  <div class="mmenu" id="mmenu">${appItem}<a href="#/">${t('nav_catalog')}</a><a href="#/info/d">${t('nav_delivery')}</a><a href="#/info/p">${t('nav_payment')}</a><a href="#/info/z">${t('nav_returns')}</a><a href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener">${t('nav_contact')}</a><div class="mlang"><a data-act="setl" data-v="pl" role="button" tabindex="0" class="${lang==='pl'?'on':''}">PL</a><a data-act="setl" data-v="ru" role="button" tabindex="0" class="${lang==='ru'?'on':''}">RU</a></div></div></header>`;
+  <nav><a class="${on(r.page==='home')}" href="#/" data-act="tohome">${t('home')}</a><a class="${on(r.page==='cat'||r.page==='model')}" href="#catalog" data-act="tocatalog">${t('nav_catalog')}</a><a href="#jak" data-act="tohow">${t('how')}</a>${REVIEWS.length ? `<a href="#opinie" data-act="toreviews">${t('nav_reviews')}</a>` : ''}<a href="#info" data-act="toinfo" data-v="">${t('foot_info')}</a><a href="#kontakt" data-act="tocontact">${t('nav_contact')}</a></nav><span class="sp"></span>
+  <a class="lang" data-act="lang" role="button" tabindex="0">${lang==='pl'?'PL':'RU'}<i>/</i>${lang==='pl'?'RU':'PL'}</a>${appLink}${appIco}<a class="cartbtn" href="#/cart">${ico('cart')}<span class="ct">${t('cart')}</span>${cartCount()?`<b class="cnt">${cartCount()}</b>`:''}</a><a class="burger" data-act="menu" role="button" tabindex="0" aria-label="Menu">${ico('menu')}</a></div>
+  <div class="mmenu" id="mmenu">${appItem}<a href="#/" data-act="tohome">${t('home')}</a><a href="#catalog" data-act="tocatalog">${t('nav_catalog')}</a><a href="#jak" data-act="tohow">${t('how')}</a>${REVIEWS.length ? `<a href="#opinie" data-act="toreviews">${t('nav_reviews')}</a>` : ''}<a href="#info" data-act="toinfo" data-v="">${t('foot_info')}</a><a href="#kontakt" data-act="tocontact">${t('nav_contact')}</a><div class="mlang"><a data-act="setl" data-v="pl" role="button" tabindex="0" class="${lang==='pl'?'on':''}">PL</a><a data-act="setl" data-v="ru" role="button" tabindex="0" class="${lang==='ru'?'on':''}">RU</a></div></div></header>`;
 }
 function footer() {
-  const tg = BOT_USERNAME ? `<a href="https://t.me/${BOT_USERNAME}/app" target="_blank" rel="noopener" data-act="tgapp">${t('open_tg')}</a>` : '';
-  return `<footer class="ftr"><div class="wrap"><div class="fgrid"><div><b>Snitch Shop</b><p>${t('foot_about')}</p></div><div><b>${t('foot_info')}</b><a href="#/info/d">${t('nav_delivery')}</a><a href="#/info/p">${t('nav_payment')}</a><a href="#/info/z">${t('nav_returns')}</a></div><div><b>${t('foot_contact')}</b>${tg}<a href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr">@${MANAGER_USERNAME}</a></div></div><div class="age">${t('foot_age')}</div></div></footer>`;
+  const tg = BOT_USERNAME ? `<a href="${tgAppUrl()}" target="_blank" rel="noopener" data-act="tgapp">${t('open_tg')}</a>` : '';
+  return `<footer class="ftr"><div class="wrap"><div class="fgrid"><div><b>Snitch Shop</b><p>${t('foot_about')}</p></div><div><b>${t('foot_info')}</b><a href="#info" data-act="toinfo" data-v="d">${t('nav_delivery')}</a><a href="#info" data-act="toinfo" data-v="p">${t('nav_payment')}</a><a href="#info" data-act="toinfo" data-v="z">${t('nav_returns')}</a></div><div><b>${t('foot_contact')}</b>${tg}<a href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr">@${MANAGER_USERNAME}</a></div></div><div class="age">${t('foot_age')}</div></div></footer>`;
 }
-const cartBar = r => (cartCount() && r.page !== 'cart' && r.page !== 'order' && r.page !== 'done') ? `<a class="cbar" href="#/cart"><span>${ico('cart')}${cartCount()} ${t('pcs')}</span><b>${fmt(cartTotal())}</b></a>` : '';
+const cartBar = r => {
+  if (!(cartCount() && r.page !== 'cart' && r.page !== 'order' && r.page !== 'done')) return '';
+  const up = r.page === 'model' ? upsell() : '';   // подсказка Smart Cena закреплена над плашкой корзины (только на странице модели)
+  return (up ? up.replace('class="up"', 'class="up cup" role="status"') : '') + `<a class="cbar" href="#/cart"><span>${ico('cart')}${cartCount()} ${t('pcs')}</span><b>${fmt(cartTotal())}</b></a>`;
+};
 function modelCard(cat, m) {
   const sale = activeSale(m.id);
   return `<a class="pc" href="#/model/${m.id}"><div class="pimg">${imgTag(m.img, m.name)}${sale?`<span class="tag">${t('sale')}</span>`:''}</div><div class="pname">${esc(m.name)}</div><div class="pprice">${priceHtml(cat, m)}</div></a>`;
 }
 function home() {
   const perks = [['perk1','perk1s'],['perk2','perk2s'],['perk3','perk3s'],['perk4','perk4s']].map(([a,b]) => `<div><b>${t(a)}</b>${t(b)?`<span>${t(b)}</span>`:''}</div>`).join('');
-  const cats = catalog.map(c => `<a class="ct-tile" href="#/cat/${c.id}">${imgTag(c.img, catName(c))}<div class="ct-lbl"><b>${catName(c)}</b><span>${c.models.length} ${t('models_n', c.models.length)}</span></div></a>`).join('');
-  const all = catalog.map(c => `<h3 class="grp-h">${catName(c)}</h3><div class="pgrid">${c.models.map(m => modelCard(c, m)).join('')}</div>`).join('');
+  const curId = (homeCat && catalog.find(c => c.id === homeCat)) ? homeCat : catalog[0].id, curCat = catalog.find(c => c.id === curId);
+  const cats = catalog.map(c => `<a class="ct-tile${c.id === curId ? ' on' : ''}" href="#/cat/${c.id}" data-act="homecat" data-v="${c.id}">${imgTag(c.img, catName(c))}<div class="ct-lbl"><b>${catName(c)}</b><span>${c.models.length} ${t('models_n', c.models.length)}</span></div></a>`).join('');
+  const all = `<div class="pgrid">${curCat.models.map(m => modelCard(curCat, m)).join('')}</div>`;
+  const revs = REVIEWS.length ? `<section class="sec rv" id="opinie"><h2>${t('reviews')}</h2><div class="rvwrap"><button class="rvnav prev" data-act="revprev" aria-label="&lt;">${ico('back')}</button><div class="rvs" id="rvs">${REVIEWS.map(r => { const tx = r['text_' + lang] || r.text_pl || r.text_ru || ''; const meta = [r.city, r.date].filter(Boolean).map(esc).join(' · '); return `<figure class="rev">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : ''}${tx ? `<blockquote><span class="qm">&ldquo;</span><p>${esc(tx)}</p></blockquote>` : ''}<figcaption><b>${esc(r.name || '')}</b>${meta ? `<span>${meta}</span>` : ''}</figcaption></figure>`; }).join('')}</div><button class="rvnav next" data-act="revnext" aria-label="&gt;">${ico('arrow')}</button></div></section>` : '';
   const steps = [['s1','s1s'],['s2','s2s'],['s3','s3s']].map(([a,b],i) => `<div class="stp"><i>0${i+1}</i><b>${t(a)}</b><p>${t(b)}</p></div>`).join('');
-  const tgBtn = BOT_USERNAME ? `<a class="btn" href="https://t.me/${BOT_USERNAME}/app" target="_blank" rel="noopener" data-act="tgapp">${ico('tg')} ${t('open_tg')}</a>` : '';
-  return `<section class="hero"><img class="hbg" src="images/bg-main.webp" alt=""><div class="wrap hero-in"><div class="htxt"><h1>${t('hero_h')}</h1><p>${t('hero_p')}</p><a class="btn big" href="#catalog" data-act="scroll">${t('open_catalog')} ${ico('arrow')}</a></div><div class="hban"><img src="images/banner-oferta.png" alt="Super oferta"></div></div></section>
+  const tgBtn = BOT_USERNAME ? `<a class="btn" href="${tgAppUrl()}" target="_blank" rel="noopener" data-act="tgapp">${ico('tg')} ${t('open_tg')}</a>` : '';
+  return `<section class="hero"><img class="hbg" src="images/bg-main.webp" alt=""><div class="wrap hero-in"><div class="htxt"><h1>${t('hero_h')}</h1><p>${t('hero_p')}</p><a class="btn big" href="#catalog" data-act="scroll">${t('open_catalog')} ${ico('arrow')}</a></div>${heroBanner()}</div></section>
   <div class="wrap"><div class="strip rv">${perks}</div>
   <section class="sec rv" id="catalog"><h2>${t('categories')}</h2><div class="ct-grid">${cats}</div></section>
-  <section class="sec rv"><h2>${t('all_models')}</h2>${all}</section>
-  <section class="sec rv"><h2>${t('how')}</h2><div class="stps">${steps}</div></section>
-  <section class="sec rv"><div class="contact"><img src="images/mascot.webp" alt="" onerror="this.style.display='none'"><div><h3>${t('manager')}</h3><p>${t('manager_s')}</p><div class="cbtns"><a class="btn big" href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr">${ico('tg')} @${MANAGER_USERNAME}</a>${tgBtn}</div></div></div></section></div>`;
+  <section class="sec rv" id="models"><h2>${catName(curCat)}</h2>${all}</section>
+  <section class="sec rv" id="jak"><h2>${t('how')}</h2><div class="stps">${steps}</div></section>
+  ${revs}
+  <section class="sec rv" id="info"><h2>${t('foot_info')}</h2>${infoBlock('')}</section>
+  <section class="sec rv" id="kontakt"><h2>${t('nav_contact')}</h2><div class="contact"><img src="images/mascot.webp" alt="" onerror="this.style.display='none'"><div><h3>${t('manager')}</h3><p>${t('manager_s')}</p><div class="cbtns"><a class="btn big" href="https://t.me/${MANAGER_USERNAME}?text=${encodeURIComponent('Cześć! Chcę zamówić. Pomożesz?')}" target="_blank" rel="noopener" data-act="mgr">${ico('tg')} @${MANAGER_USERNAME}</a>${tgBtn}</div></div></div></section></div>`;
 }
 function catPage(id) {
   const c = catalog.find(x => x.id === id); if (!c) return notFound();
@@ -788,11 +910,14 @@ function modelPage(id) {
   let curQ = -1; if (T_) { curQ = tt[0][0]; for (const [q] of tt) if (T_ >= q) curQ = q; }
   const chips = tt.length < 2 ? '' : tt.map(([q, p], i) => { const nx = tt[i+1]?.[0], lab = i === tt.length-1 ? `${q}+` : (nx-1 === q ? `${q}` : `${q}–${nx-1}`);
     return `<div class="tier ${q===curQ?'on':''}"><span>${lab} ${t('pcs')}</span><b>${bt[i][1] !== p ? `<s>${bt[i][1]}</s> ` : ''}${p} zł</b></div>`; }).join('');
-  const fl = m.flavors.map(name => {
+  const nSel = Object.values(cart).filter(i => i.model === m.id).reduce((a, i) => a + i.qty, 0);
+  const fl = flavorsInOrder(m).map(name => {
     const key = m.id + '::' + name, qty = cart[key]?.qty || 0, st = stockOf(key), out = st !== null && st <= 0;
     return `<div class="fv ${qty?'has':''} ${out?'out':''}"><div class="fn"><span>${esc(name)}</span>${out?`<small>${t('out')}</small>`:''}</div><div class="qty ${out?'dis':''}"><button data-act="dec" data-key="${esc(key)}" aria-label="−">${ico('minus')}</button><em>${out?'–':qty}</em><button data-act="inc" data-key="${esc(key)}" aria-label="+">${ico('plus')}</button></div></div>`; }).join('');
-  return `<div class="wrap pg">${back('#/cat/'+cat.id, catName(cat))}<div class="mlay"><div class="mhead"><div class="minfo"><h1>${esc(m.name)}</h1><div class="mprice">${priceHtml(cat, m)}</div>${sale?`<div class="saleline">${t('sale')}</div>`:''}${chips?`<div class="tiers-l">${t('smart')}</div><div class="tiers">${chips}</div>`:''}</div></div><div class="fvs">${fl}</div></div></div>`;
+  return `<div class="wrap pg">${back('#/cat/'+cat.id, catName(cat))}<div class="mlay"><div class="mhead"><div class="minfo"><h1>${esc(m.name)}</h1><div class="mprice">${priceHtml(cat, m)}</div>${sale?`<div class="saleline">${t('sale')}</div>`:''}${chips?`<div class="tiers-l">${t('smart')}</div><div class="tiers">${chips}</div>`:''}</div></div><div class="fvh"><h2>${t('s1')}</h2><span>${t('chosen')}: <b>${nSel} ${t('pcs')}</b></span></div><div class="fvs">${fl}</div></div></div>`;
 }
+const stepsBar = n => `<ol class="stps2" aria-label="${t('st1')} → ${t('st2')} → ${t('st3')}">${[1,2,3].map(i => `<li class="${i<n?'dn':i===n?'on':''}"${i===n?' aria-current="step"':''}><span></span><em>${i} · ${t('st'+i)}</em></li>`).join('')}</ol>`;
+const stkBar = (label, sum, btn, extra = '') => `<div class="stk">${extra}<div><small>${label}</small><b>${sum}</b></div>${btn}</div>`;
 function cartPage() {
   const items = Object.values(cart).filter(i => i.qty > 0);
   if (!items.length) return `<div class="wrap"><div class="center"><h1>${t('cart_empty')}</h1><p>${t('cart_empty_sub')}</p><a class="btn big" href="#/">${t('open_catalog')}</a></div></div>`;
@@ -800,46 +925,76 @@ function cartPage() {
   const rows = groups.map(g => { const f = findModel(g.model), up = unitPrice(g.items[0], T_);
     return `<div class="grp"><div class="gh"><div class="th">${imgTag(f?.m.img || '', g.modelName)}</div><div class="nm"><b>${esc(g.modelName)}</b><small>${g.qty} ${t('pcs')} · ${up} ${t('per_pcs')}</small></div><div class="sm">${fmt(g.sum)}</div></div>${g.items.map(i => `<div class="gr"><span>${esc(i.flavor)}</span><div class="qty"><button data-act="dec" data-key="${esc(i.key)}" aria-label="−">${ico('minus')}</button><em>${i.qty}</em><button data-act="inc" data-key="${esc(i.key)}" aria-label="+">${ico('plus')}</button></div></div>`).join('')}</div>`; }).join('');
   const sv = cartSavings();
-  return `<div class="wrap pg"><h1>${t('cart_title')}</h1><div class="sub">${cartCount()} ${t('pcs')}</div><div class="two"><div>${rows}<a class="btn ghost" href="#/" style="margin-top:6px">${ico('plus')} ${t('add_more')}</a></div>
-  <aside class="sum"><div class="l"><span>${t('positions')}</span><b>${items.length}</b></div>${sv>0?`<div class="l"><span>${t('discount')}</span><b class="mint">−${fmt(sv)}</b></div>`:''}${upsell()}<div class="tot"><span>${t('total')}</span><span>${fmt(cartTotal())}</span></div><a class="btn big wide" href="#/order" data-act="checkout">${t('checkout')} ${ico('arrow')}</a></aside></div></div>`;
+  return `<div class="wrap pg stkpad">${stepsBar(1)}<h1>${t('cart_title')}</h1><div class="sub">${cartCount()} ${t('pcs')}</div><div class="two"><div>${rows}<a class="btn ghost" href="#/" style="margin-top:6px">${ico('plus')} ${t('add_more')}</a></div>
+  <aside class="sum hm"><div class="l"><span>${t('positions')}</span><b>${items.length}</b></div>${sv>0?`<div class="l"><span>${t('discount')}</span><b class="mint">−${fmt(sv)}</b></div>`:''}${upsell()}<div class="tot"><span>${t('total')}</span><span>${fmt(cartTotal())}</span></div><a class="btn big wide hm" href="#/order" data-act="checkout">${t('checkout')} ${ico('arrow')}</a><div class="tr3"><span>${t('tr_cod')}</span><span>${t('tr_ship')}</span><span>${t('tr_ret')}</span></div>${REVIEWS[0] ? `<div class="rv1"><b>${esc(REVIEWS[0].name)}</b>„${esc(REVIEWS[0].text_pl)}”</div>` : ''}</aside></div>${stkBar(t('total'), fmt(cartTotal()), `<a class="btn big" href="#/order" data-act="checkout">${t('checkout')} ${ico('arrow')}</a>`, upsell())}</div>`;
 }
-const field = (id, label, ph='', hint='', type='text', mode='') => `<label for="${id}">${label}</label><input class="in" id="${id}" type="${type}" ${mode?`inputmode="${mode}"`:''} placeholder="${esc(ph)}" value="${esc(form[id] || '')}" autocomplete="off">${hint?`<div class="hint">${hint}</div>`:''}`;
+const field = (id, label, ph='', hint='', type='text', mode='') => `<label for="${id}">${label.replace('*','<i>*</i>')}</label><input class="in" id="${id}" type="${type}" ${mode?`inputmode="${mode}"`:''} placeholder="${esc(ph)}" value="${esc(form[id] || '')}" autocomplete="off">${hint?`<div class="hint">${hint}</div>`:''}`;
 function orderPage() {
   if (!cartCount()) return cartPage();
   const lines = groupCart().map(g => `<div class="ol"><b>${esc(g.modelName)}</b>${g.items.map(i => `<span><span>${esc(i.flavor)}</span><em>× ${i.qty}</em></span>`).join('')}</div>`).join('');
   const sv = cartSavings(), total = cartTotal(), dc = deliveryCost();
-  const dl = { paczkomat: field('f-kodpacz', t('lbl_kodpacz'), 'WAW123M', t('paczkomat_hint')), zabka: field('f-zabka', t('lbl_zabka'), '', t('zabka_hint')),
+  const dl = { paczkomat: field('f-kodpacz', t('lbl_kodpacz'), 'WAW123M'), zabka: field('f-zabka', t('lbl_zabka'), '', t('zabka_hint')),
     kurier: field('f-kod', t('lbl_zip'), '00-001', '', 'text', 'numeric') + field('f-ulica', t('lbl_street')) + field('f-budynek', t('lbl_building'), '10') + field('f-lokal', t('lbl_flat'), t('lbl_flat_ph')) }[delivery];
   const body = payMethod === 'crypto' ? `<p class="sub" style="margin-top:14px">${t('crypto_hint')}</p>` :
-   `<h3>${t('recipient')}</h3>${field('f-name', t('lbl_name'))}${field('f-phone', t('lbl_phone'), '+48 600 123 456', t('phone_hint'), 'tel', 'tel')}${field('f-miasto', t('lbl_city'))}
-    <h3 style="margin-top:24px">${t('delivery_section')}</h3><div class="seg s3">${['paczkomat','zabka','kurier'].map(d => `<div class="${delivery===d?'on':''}" data-act="deliv" data-v="${d}" role="button" tabindex="0">${t('d_'+d)}</div>`).join('')}</div>${dl}`;
-  return `<div class="wrap pg">${back('#/cart', t('cart_title'))}<h1>${t('order_title')}</h1><div class="two"><div class="fm"><h3>${t('pay_section')}</h3><div class="seg"><div class="${payMethod==='cod'?'on':''}" data-act="pay" data-v="cod" role="button" tabindex="0">${t('pay_cod')}</div><div class="${payMethod==='crypto'?'on':''}" data-act="pay" data-v="crypto" role="button" tabindex="0">${t('pay_crypto')}</div></div>${body}</div>
-  <aside class="sum"><b class="sh">${t('your_order')}</b>${lines}${sv>0?`<div class="l"><span>${t('saving')}</span><b class="mint">${fmt(sv)}</b></div>`:''}<div class="l"><span>${t('delivery_cost')}</span><b>${fmt(dc)}</b></div><div class="tot"><span>${t('total_to_pay')}</span><span>${fmt(total + dc)}</span></div><a class="btn big wide" data-act="confirm" role="button" tabindex="0">${t('confirm')}</a></aside></div></div>`;
+   `<h3>${t('recipient')}</h3>${field('f-name', t('lbl_name'), 'Jan Kowalski')}${field('f-phone', t('lbl_phone'), '+48 600 123 456', t('phone_hint'), 'tel', 'tel')}${field('f-email', 'Email <span style="font-weight:400;color:var(--mut)">(opcjonalnie)</span>', 'jan.kowalski@gmail.com', 'Przyda się, jeśli nie masz Telegrama — napiszemy tam w sprawie zamówienia.', 'email')}${field('f-miasto', t('lbl_city'), 'Warszawa')}
+    <h3 style="margin-top:24px">${t('delivery_section')}</h3><div class="dcards" role="radiogroup" aria-label="${t('delivery_section')}">${['paczkomat','zabka','kurier'].map(d => `<div class="dc ${delivery===d?'on':''}" data-act="deliv" data-v="${d}" role="radio" aria-checked="${delivery===d}" tabindex="0"><span class="rd"></span><span><b>${t('d_'+d)}</b><small>${t('ds_'+d)}</small></span></div>`).join('')}</div>${dl}`;
+  return `<div class="wrap pg stkpad">${stepsBar(2)}${back('#/cart', t('cart_title'))}<h1>${t('order_title')}</h1><div class="two"><div class="fm"><h3>${t('pay_section')}</h3><div class="seg"><div class="${payMethod==='cod'?'on':''}" data-act="pay" data-v="cod" role="button" tabindex="0">${t('pay_cod')}</div><div class="${payMethod==='crypto'?'on':''}" data-act="pay" data-v="crypto" role="button" tabindex="0">${t('pay_crypto')}</div></div>${payMethod==='cod'?`<div class="cod">${t('cod_note')}</div>`:''}${body}</div>
+  <aside class="sum"><b class="sh">${t('your_order')}</b>${lines}${sv>0?`<div class="l"><span>${t('saving')}</span><b class="mint">${fmt(sv)}</b></div>`:''}<div class="l"><span>${t('delivery_cost')}</span><b>${fmt(dc)}</b></div><div class="tot"><span>${t('total_to_pay')}</span><span>${fmt(total + dc)}</span></div><a class="btn big wide hm" data-act="confirm" role="button" tabindex="0">${t('confirm')}</a></aside></div>${stkBar(t('total_to_pay'), fmt(total + dc), `<a class="btn big" data-act="confirm" role="button" tabindex="0">${t('confirm')}</a>`)}</div>`;
 }
 function donePage() {
   if (!pending) return cartPage();
-  return `<div class="wrap"><div class="center"><div class="ok">${ico('check')}</div><h1>${t('done_h')}</h1><p>${pending.pay==='crypto'?t('done_crypto'):t('done_cod')}</p>
+  return `<div class="wrap pg">${stepsBar(3)}<div class="center"><img class="dmas" src="images/mascot.webp" alt="" onerror="this.outerHTML='<div class=ok></div>'"><h1>${t('done_h')}</h1><p>${pending.pay==='crypto'?t('done_crypto'):t('done_cod')}</p>
   <div class="sum flat"><div class="l"><span>${t('pay')}</span><b>${pending.pay==='crypto'?t('pay_crypto'):t('pay_cod')}</b></div>${pending.deliveryLabel?`<div class="l"><span>${t('delivery')}</span><b>${esc(pending.deliveryLabel)}</b></div>`:''}<div class="tot"><span>${t('total_to_pay')}</span><span>${fmt(pending.total)}</span></div></div>
-  <a class="btn big wide" id="mgr-link" href="${pending.link}" data-act="send">${ico('tg')} ${t('write_manager')}</a><a class="btn ghost wide" data-act="neworder" role="button" tabindex="0" style="margin-top:10px">${t('new_order')}</a></div></div>`;
+  <a class="btn big wide" id="mgr-link" href="${pending.link}" data-act="send">${ico('tg')} ${t('write_manager')}</a>${pending.wa ? `<a class="btn big wide" id="wa-link" href="${esc(pending.wa)}" target="_blank" rel="noopener" data-act="sendwa" style="margin-top:10px;background:#25D366;color:#fff">${ico('wa')} ${t('write_wa')}</a>` : ''}<a class="btn ghost wide" data-act="neworder" role="button" tabindex="0" style="margin-top:10px">${t('new_order')}</a></div></div>`;
 }
-function infoPage() {
+function infoBlock(cur) {
+  const on = k => cur === k ? ' class="on"' : '';
   const meth = a => '<div class="meth">' + a.map(x => `<span>${x}</span>`).join('') + '</div>';
-  return `<div class="wrap pg"><h1>${t('info_h')}</h1><div class="sub">${t('info_s')}</div><div class="info"><section id="sec-d"><h3>${ico('truck')}${t('nav_delivery')}</h3><p>${t('i_paczkomat')}</p><p>${t('i_zabka')}</p><p>${t('i_kurier')}</p></section>
-  <section id="sec-p"><h3>${ico('wallet')}${t('nav_payment')}</h3><p>${t('i_pay_courier')}</p>${meth([lang==='pl'?'Gotówka':'Наличные','BLIK','Apple Pay','Google Pay'])}<p>${t('i_pay_pickup')}</p>${meth(['BLIK','Apple Pay','Google Pay'])}<p>${t('i_pay_crypto')}</p>${meth(['BTC','ETH','USDT (TRC-20)'])}</section>
-  <section id="sec-z"><h3>${ico('swap')}${t('nav_returns')}</h3><p>${t('i_ret1')}</p><p>${t('i_ret2')}</p><a class="btn" href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr" style="margin-top:8px">${ico('tg')} @${MANAGER_USERNAME}</a></section></div></div>`;
+  return `<div class="info"><section id="sec-d"${on('d')}><h3>${ico('truck')}${t('nav_delivery')}</h3><p>${t('i_paczkomat')}</p><p>${t('i_zabka')}</p><p>${t('i_kurier')}</p></section>
+  <section id="sec-p"${on('p')}><h3>${ico('wallet')}${t('nav_payment')}</h3><p>${t('i_pay_courier')}</p>${meth([lang==='pl'?'Gotówka':'Наличные','BLIK','Apple Pay','Google Pay'])}<p>${t('i_pay_pickup')}</p>${meth(['BLIK','Apple Pay','Google Pay'])}<p>${t('i_pay_crypto')}</p>${meth(['BTC','ETH','USDT (TRC-20)'])}</section>
+  <section id="sec-z"${on('z')}><h3>${ico('swap')}${t('nav_returns')}</h3><p>${t('i_ret1')}</p><p>${t('i_ret2')}</p><a class="btn" href="https://t.me/${MANAGER_USERNAME}" target="_blank" rel="noopener" data-act="mgr" style="margin-top:8px">${ico('tg')} @${MANAGER_USERNAME}</a></section></div>`;
 }
+function applyInfo() {
+  const v = _infoSel; _infoSel = '';
+  document.querySelectorAll('#info .info section').forEach(x => x.classList.toggle('on', !!v && x.id === 'sec-' + v));
+  const tg = (v && innerWidth <= 900 && document.getElementById('sec-' + v)) || document.getElementById('info');
+  if (tg) tg.scrollIntoView({ behavior: 'auto', block: 'start' });
+}
+function infoPage() { return `<div class="wrap pg"><h1>${t('info_h')}</h1><div class="sub">${t('info_s')}</div>${infoBlock(route().a)}</div>`; }
 const notFound = () => `<div class="wrap"><div class="center"><h1>404</h1><a class="btn big" href="#/">${t('home')}</a></div></div>`;
 // ---------- отрисовка ----------
-let _enter = true, _prevCount = cartCount(), _popKey = '', _io = null;
-const REDUCE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) { return false; } })();
-if (!REDUCE && 'IntersectionObserver' in window) { document.documentElement.classList.add('rv-on'); _io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); _io.unobserve(e.target); } }), { threshold: 0.06 }); }
-function afterRender(app) {
-  if (REDUCE) return;
-  if (_enter) { app.querySelector('.view')?.classList.add('enter'); _enter = false; }
-  const cnt = cartCount();
-  if (cnt !== _prevCount) { app.querySelector('.cartbtn')?.classList.add('bump'); if (_prevCount === 0) app.querySelector('.cbar')?.classList.add('cbar-in'); _prevCount = cnt; }
-  if (_popKey) { app.querySelectorAll('[data-act=inc]').forEach(b => { if (b.dataset.key === _popKey) b.parentElement.querySelector('em')?.classList.add('pop'); }); _popKey = ''; }
-  if (_io) app.querySelectorAll('.rv:not(.in)').forEach(el => _io.observe(el));
+// Баннеры главной: чтобы добавить новый, положите файл в images/ и допишите имя в список
+const BANNERS = [
+  { src: 'images/banner-elfliq.webp', alt: 'Dostawa Elfliq — ponad 50 smaków, 5%, 30 ml' }
+];
+const BANNER_MS = 5000;
+let bannerIdx = 0, bannerHold = 0;
+function heroBanner() {
+  if (bannerIdx >= BANNERS.length) bannerIdx = 0;
+  const imgs = BANNERS.map((b, i) => `<img src="${esc(b.src)}" alt="${esc(b.alt)}" class="${i === bannerIdx ? 'on' : ''}">`).join('');
+  const dots = BANNERS.length > 1 ? `<div class="dots">${BANNERS.map((b, i) => `<button type="button" aria-label="${i + 1}" data-bn="${i}" class="${i === bannerIdx ? 'on' : ''}"></button>`).join('')}</div>` : '';
+  return `<div class="hban"><div class="sl">${imgs}</div>${dots}</div>`;
+}
+function bannerShow(i) {
+  const box = document.querySelector('.hban'); if (!box) return;
+  const n = BANNERS.length; bannerIdx = (i + n) % n;
+  box.querySelectorAll('.sl img').forEach((el, k) => el.classList.toggle('on', k === bannerIdx));
+  box.querySelectorAll('.dots button').forEach((el, k) => el.classList.toggle('on', k === bannerIdx));
+}
+if (BANNERS.length > 1) {
+  setInterval(() => { if (!bannerHold && !document.hidden) bannerShow(bannerIdx + 1); }, BANNER_MS);
+  document.addEventListener('click', e => {
+    const d = e.target.closest && e.target.closest('[data-bn]');
+    if (d) { bannerShow(+d.dataset.bn); bannerHold = Date.now() + 8000; setTimeout(() => { if (Date.now() >= bannerHold) bannerHold = 0; }, 8100); }
+  });
+  document.addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('.hban')) bannerHold = 1; });
+  document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('.hban')) bannerHold = 0; });
+  let sx = null;
+  document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('.hban .sl')) sx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) bannerShow(bannerIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 function renderPage() {
   const r = route(), app = document.getElementById('app');
@@ -854,30 +1009,32 @@ function renderPage() {
     case 'info': body = infoPage(); break;
     default: body = home();
   }
-  app.innerHTML = header(r) + `<main class="view">${body}</main>` + footer() + cartBar(r);
-  afterRender(app);
+  app.innerHTML = promoBar() + header(r) + `<main class="view${r.page==='model'&&cartCount()&&upsell()?' hascup':''}">${body}</main>` + footer() + cartBar(r);
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(selStart, selStart); } catch(e) {} } }
 }
 let lastKey = '';
 function onRoute() {
-  _enter = true;
   const r = route(), k = r.page + '/' + r.a;
-  if (r.page === 'model') { const f = findModel(r.a); if (f) { flavorFilter = k === lastKey ? flavorFilter : ''; loadStock(f.m); } }
+  if (r.page === 'model') { const f = findModel(r.a); if (f) { loadStock(f.m); } }
   if (r.page === 'cart' && k !== lastKey) track('cart_open');
   if (r.page === 'order' && k !== lastKey) track('checkout_start');
   renderPage();
   if (k !== lastKey) { if (r.page === 'info' && r.a) { const el = document.getElementById('sec-' + r.a); if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); } else window.scrollTo(0, 0); }
+  if (_toSec) { const sec = _toSec; _toSec = ''; if (sec === 'info') applyInfo(); else { const c = document.getElementById(sec); if (c) c.scrollIntoView({ behavior: 'auto', block: 'start' }); } }
   lastKey = k;
 }
 // ---------- модалка ----------
+function showTgConfirm(href) { const m = document.getElementById('modal'); m.innerHTML = `<div class="dlg card"><p style="color:var(--text);margin:6px 0 18px;font-size:17px;font-weight:600">${t('tg_q')}</p><a class="btn p lg" href="${esc(href)}" target="_blank" rel="noopener" data-act="tgyes" style="width:100%">${t('tg_yes')}</a><a class="btn ghost lg" data-act="mclose" role="button" tabindex="0" style="width:100%;margin-top:10px">${t('tg_no')}</a></div>`; m.className = 'ov'; }
 function showModal(msg) { const m = document.getElementById('modal'); m.innerHTML = `<div class="dlg card"><p style="color:var(--text);margin:6px 0 18px;font-size:16px">${msg}</p><a class="btn p lg" data-act="mclose">${t('ok')}</a></div>`; m.className = 'ov'; }
+function showMgrWarn(href) { const m = document.getElementById('modal'); const step = (n,txt,warn) => `<div style="display:flex;gap:12px;align-items:flex-start;text-align:left"><div style="flex:none;width:30px;height:30px;border-radius:50%;background:${warn ? '#d64545' : 'var(--mt)'};color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px">${n}</div><div style="padding-top:4px;font-size:14.5px;line-height:1.4;text-align:left;${warn ? 'color:#d64545;font-weight:600' : ''}">${txt}</div></div>`; const div = `<div style="margin-left:14px;width:2px;height:18px;background:var(--line)"></div>`; m.innerHTML = `<div class="dlg card" style="position:relative"><div data-act="mclose" role="button" tabindex="0" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--mut);cursor:pointer">&times;</div><h3 style="margin:4px 0 16px;font-size:20px;text-align:center">${t('mw_h')}</h3><div style="display:flex;flex-direction:column;gap:0">${step(1, t('mw_step1'))}${div}${step(2, t('mw_step2'))}${div}${step(3, `${t('mw_step3')} <b>@${esc(MANAGER_USERNAME)}</b>`)}${div}${step(4, t('mw_step4'), true)}</div><a class="btn big wide" href="${esc(href)}" target="_blank" rel="noopener" data-act="mwgo" style="margin-top:20px">${t('write_manager')}</a><a class="btn ghost wide" href="https://telegram.org/apps" target="_blank" rel="noopener" style="margin-top:10px">${t('mw_dl')}</a></div>`; m.className = 'ov'; }
 const closeModal = () => { document.getElementById('modal').className = 'ov hidden'; };
 // ---------- возраст и язык ----------
 function showGate() {
   const g = document.getElementById('gate');
   if (hasLangOrChosen() && ageOk()) { g.className = 'ov hidden'; return; }
-  g.className = 'ov';
-  if (!hasLangOrChosen()) {
+  // сначала вопрос о возрасте (по умолчанию на польском, сплошной фон), потом выбор языка
+  g.className = ageOk() ? 'ov' : 'ov solid';
+  if (ageOk()) {
     g.innerHTML = `<div class="lang-card"><div class="lang-title">Snitch Shop</div><div class="lang-heading">Choose your language</div><div class="lang-btns"><button class="lang-btn" data-act="setlang" data-v="pl">PL</button><button class="lang-btn" data-act="setlang" data-v="ru">RU</button></div></div>`;
   } else {
     g.innerHTML = `<div class="age-card"><img src="images/mascot.webp" alt="Snitch Shop" onerror="this.style.display='none'"><div class="age-title">${t('age_title')}</div><a class="btn p lg" data-act="ageyes">${t('age_yes')}</a><a class="btn lg" data-act="ageno">${t('age_no')}</a></div>`;
@@ -895,12 +1052,13 @@ function setQty(key, d) {
   }
   if (next === 0) delete cart[key]; else cart[key] = { key, flavor, model: mid, modelName: f.m.name, category: catName(f.cat), catId: f.cat.id, qty: next };
   if (d > 0) track('add_to_cart', { m: mid, f: flavor });
-  _popKey = key; saveCart(); renderPage();
+  saveCart(); renderPage();
 }
+const LAT = /^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9 .,'\/\-]+$/;
 const val = id => (document.getElementById(id)?.value || '').trim();
 function saveForm() { document.querySelectorAll('.fm input').forEach(el => { form[el.id] = el.value; }); }
 async function confirmOrder() {
-  saveForm();
+  saveForm(); track('form_confirm');
   const total = cartTotal(), dc = deliveryCost(), count = cartCount();
   const T_ = pricingQty();
   let ol = ''; groupCart().forEach(g => { ol += g.modelName + '\n'; g.items.forEach(i => { ol += `${i.flavor} x${i.qty} - ${unitPrice(i, T_)} ZŁ\n`; }); ol += '\n'; });
@@ -909,32 +1067,55 @@ async function confirmOrder() {
     buyer = { full_name: 'Криптовалюта — ожидает данные от менеджера', phone: '' };
     msg += `Kryptowaluta\nZAMÓWIENIE\n\n${ol}TOTAL: ${count} sztuk\nCENA: ${total} Zł\n\nCena dostawy: ${dc} Zł\nRazem do zapłaty: ${total}+${dc}=${total+dc} Zł`;
   } else {
-    const name = val('f-name'), phoneRaw = val('f-phone'), city = val('f-miasto'), digits = phoneRaw.replace(/\D/g, '');
-    if (!name || !phoneRaw || !city) { showModal(t('fill_required')); return; }
-    if (digits.length < 9) { showModal(t('fill_phone')); return; }
-    const phone = '+48 ' + digits.replace(/^48/, '').slice(-9).replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+    const name = val('f-name'), phoneRaw = val('f-phone'), email = val('f-email'), city = val('f-miasto');
+    const phoneDigits = phoneRaw.replace(/\D/g, '').replace(/^48/, '');
+    if (!name || !phoneDigits || !city) { showModal(t('fill_required')); return; }
+    // формат не проверяем: главное, чтобы заказ дошёл до менеджера, а он уточнит данные
+    const phone = /^[4-8]\d{8}$/.test(phoneDigits) ? '+48 ' + phoneDigits.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3') : phoneRaw;
     let dl = '';
-    if (delivery === 'paczkomat') { const k = val('f-kodpacz'); if (!k || !/[a-zA-Z]/.test(k)) { showModal(t('fill_kod')); return; } dl = `Dostawa: Paczkomat InPost\nMiasto: ${city}\nKod paczkomatu: ${k}\n`; deliveryLabel = 'Paczkomat InPost · ' + k; }
+    if (delivery === 'paczkomat') { const k = val('f-kodpacz').toUpperCase(); dl = `Dostawa: Paczkomat InPost\nMiasto: ${city}\nKod paczkomatu: ${k || 'do uzgodnienia z menedżerem'}\n`; deliveryLabel = 'Paczkomat InPost' + (k ? ' · ' + k : ''); }
     else if (delivery === 'zabka') { const z = val('f-zabka'); if (!z) { showModal(t('fill_zabka')); return; } dl = `Dostawa: Żabka\nMiasto: ${city}\nSklep Żabka / kod punktu: ${z}\n`; deliveryLabel = 'Żabka · ' + z; }
     else { const k = val('f-kod'), u = val('f-ulica'), b = val('f-budynek'), l = val('f-lokal'); if (!k || !u || !b) { showModal(t('fill_required')); return; } dl = `Dostawa: Kurier\nMiasto: ${city}\nKod pocztowy: ${k}\nUlica: ${u} ${b}${l ? ' / ' + l : ''}\n`; deliveryLabel = 'Kurier · ' + u + ' ' + b; }
-    buyer = { full_name: name, phone }; shipping = { shipping_address_city: city };
+    buyer = { full_name: name, phone, email: email || undefined }; shipping = { shipping_address_city: city };
     msg += `Pobranie\nZAMÓWIENIE\n\n${ol}TOTAL: ${count} sztuk\nCENA: ${total} Zł\n\nImię i Nazwisko: ${name}\nTelefon: ${phone}\n${dl}\nCena dostawy: ${dc} Zł\nRazem do zapłaty: ${total}+${dc}=${total+dc} Zł`;
   }
   const btn = document.querySelector('[data-act="confirm"]'); if (btn) btn.style.opacity = .6;
-  const sc = await checkStock(); if (btn) btn.style.opacity = 1;
-  if (!sc.ok) { showModal(sc.message); return; }
-  pending = { buyer, shipping, pay: payMethod, total: total + dc, deliveryLabel, link: `https://t.me/${MANAGER_USERNAME}?text=${encodeURIComponent(msg)}` };
-  orderCreated = false; go('#/done');
+  // отдельную проверку остатков здесь не делаем: воркер проверяет их при создании заказа (это вдвое быстрее)
+  pending = { buyer, shipping, msg, pay: payMethod, sum: total, total: total + dc, deliveryLabel, link: `https://t.me/${MANAGER_USERNAME}?text=${encodeURIComponent(payMethod === 'crypto' ? `${T.pl.msg_greeting} (kryptowaluta)` : `${T.pl.msg_greeting} na imię ${buyer.full_name}`)}` };
+  pending.wa = waLink(payMethod === 'crypto' ? `${T.pl.msg_greeting} (kryptowaluta)` : `${T.pl.msg_greeting} na imię ${buyer.full_name}`);
+  // заказ создаём сразу (KeyCRM + копия менеджеру в Telegram). Клиент не ждёт: экран «Prawie gotowe» открывается мгновенно,
+  // а заказ создаётся в фоне. Если не получилось (например, товар закончился) — возвращаем в оформление с сообщением.
+  if (!(orderCreated && lastSig === msg)) {
+    if (busy) return; busy = true;
+    const backup = JSON.parse(JSON.stringify(cart));
+    const bg = createOrder(); // товары из корзины читаются сразу при вызове
+    orderCreated = true; lastSig = msg; submitTracked = false;
+    cart = {}; saveCart();
+    bg.then(r => {
+      busy = false;
+      if (r.ok) { track('order_submitted', { pay: payMethod, total }); return; }
+      orderCreated = false; lastSig = ''; pending = null; cart = backup; saveCart();
+      showModal(r.stockSku ? t('stock_checkout_error', nameOf(r.stockSku)) : r.message); go('#/order');
+    });
+  }
+  if (btn) btn.style.opacity = 1;
+  go('#/done');
+  showMgrWarn(pending.link);
 }
-async function sendToManager(ev) {
-  track('manager_click', { src: 'order' });
-  if (orderCreated || !pending) return;
-  ev.preventDefault(); if (busy) return; busy = true;
-  const url = pending.link, r = await createOrder(); busy = false;
-  if (!r.ok) { showModal(r.message); return; }
-  orderCreated = true; track('order_submitted', { pay: pending.pay, total: cartTotal() });
-  location.href = url;
+function sendToManager(ev) {
+  // заказ уже создан при подтверждении; здесь только статистика (в дашборд идёт именно нажатие «Napisz do menedżera»)
+  track('manager_click', { from: 'order' });
 }
+// автопрокрутка отзывов: раз в 5 секунд на одну карточку, по кругу; паузится, если пользователь трогает ленту
+let _revPause = 0;
+document.addEventListener('pointerdown', ev => { if (ev.target.closest && ev.target.closest('.rvwrap')) _revPause = Date.now() + 10000; });
+document.addEventListener('mousemove', ev => { if (ev.target.closest && ev.target.closest('.rvwrap')) _revPause = Date.now() + 5000; });
+setInterval(() => {
+  const sc = document.getElementById('rvs'); if (!sc || document.hidden || Date.now() < _revPause) return;
+  const r = sc.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const step = sc.firstElementChild.offsetWidth + 16;
+  if (sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4) sc.scrollTo({ left: 0, behavior: 'smooth' }); else sc.scrollBy({ left: step, behavior: 'smooth' });
+}, 5000);
 document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-act]'); if (!el) { if (!ev.target.closest('header')) document.getElementById('mmenu')?.classList.remove('open'); return; }
   const a = el.dataset.act;
@@ -943,27 +1124,38 @@ document.addEventListener('click', ev => {
   else if (a === 'setl') { setLang(el.dataset.v); renderPage(); }
   else if (a === 'lang') { setLang(lang === 'pl' ? 'ru' : 'pl'); renderPage(); }
   else if (a === 'setlang') { setLang(el.dataset.v); showGate(); renderPage(); }
+  else if (a === 'homecat') { ev.preventDefault(); const y = window.scrollY; homeCat = el.dataset.v; renderPage(); window.scrollTo(0, y); }   // экран остаётся на месте, меняется только список ниже
+  else if (a === 'tocontact' || a === 'tocatalog' || a === 'tohow' || a === 'toreviews') { ev.preventDefault(); document.getElementById('mmenu')?.classList.remove('open'); const sec = a === 'tocatalog' ? 'catalog' : a === 'tohow' ? 'jak' : a === 'toreviews' ? 'opinie' : 'kontakt'; if (route().page !== 'home') { _toSec = sec; go('#/'); } else { document.getElementById(sec)?.scrollIntoView({ behavior: 'auto', block: 'start' }); } }
+  else if (a === 'tohome') { ev.preventDefault(); document.getElementById('mmenu')?.classList.remove('open'); if (route().page !== 'home') go('#/'); window.scrollTo(0, 0); }
+  else if (a === 'revprev' || a === 'revnext') { const sc = document.getElementById('rvs'); if (sc && sc.firstElementChild) sc.scrollBy({ left: (a === 'revnext' ? 1 : -1) * (sc.firstElementChild.offsetWidth + 16), behavior: 'smooth' }); _revPause = Date.now() + 10000; }
+  else if (a === 'toinfo') { ev.preventDefault(); document.getElementById('mmenu')?.classList.remove('open'); _infoSel = el.dataset.v || ''; if (route().page !== 'home') { _toSec = 'info'; go('#/'); } else applyInfo(); }
   else if (a === 'menu') document.getElementById('mmenu').classList.toggle('open');
-  else if (a === 'scroll') { ev.preventDefault(); document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' }); }
+  else if (a === 'scroll') { ev.preventDefault(); document.getElementById('catalog')?.scrollIntoView({ behavior: 'auto' }); }
   else if (a === 'pay') { saveForm(); payMethod = el.dataset.v; renderPage(); }
-  else if (a === 'deliv') { saveForm(); delivery = el.dataset.v; renderPage(); }
+  else if (a === 'deliv') { saveForm(); delivery = el.dataset.v; renderPage(); track('form_delivery', { v: delivery }); }
   else if (a === 'confirm') confirmOrder();
   else if (a === 'send') sendToManager(ev);
-  else if (a === 'neworder') { cart = {}; saveCart(); pending = null; orderCreated = false; Object.keys(form).forEach(k => delete form[k]); go('#/'); }
+  else if (a === 'sendwa') track('manager_click', { from: 'wa' });
+  else if (a === 'neworder') { cart = {}; saveCart(); pending = null; orderCreated = false; lastSig = ''; submitTracked = false; Object.keys(form).forEach(k => delete form[k]); go('#/'); }
   else if (a === 'mclose') closeModal();
+  else if (a === 'mwgo') { track('manager_click', { from: 'order_modal' }); closeModal(); }
   else if (a === 'mgr') track('manager_click', { src: 'site' });
-  else if (a === 'tgapp') track('tgapp_click', { src: 'site' });
+  else if (a === 'tgapp') { ev.preventDefault(); document.getElementById('mmenu')?.classList.remove('open'); showTgConfirm(el.getAttribute('href')); }
+  else if (a === 'tgyes') { track('tgapp_click', { src: 'site' }); closeModal(); }
   else if (a === 'ageyes') { try { localStorage.setItem('sh_age18', '1'); } catch(e) { _ageMem = true; } showGate(); track('app_open', {}); }
   else if (a === 'ageno') { document.getElementById('gate').innerHTML = `<div class="age-card"><div class="age-title">${t('sorry')}</div><p style="color:var(--text2);font-size:14px">${t('sorry_text')}</p></div>`; }
   if (a !== 'menu') document.getElementById('mmenu')?.classList.remove('open');
 });
+const _fe = {};
+function formEvent(name) { if (_fe[name]) return; _fe[name] = 1; track(name); }
+document.addEventListener('focusin', ev => { const id = ev.target && ev.target.id; if (id === 'f-kodpacz' || id === 'f-zabka' || id === 'f-kod') formEvent('form_code'); });
 document.addEventListener('input', ev => {
-  if (ev.target.id === 'flt') { flavorFilter = ev.target.value; renderPage(); }
-  else if (ev.target.id === 'f-phone') { form['f-phone'] = ev.target.value; }
+  if (ev.target.id === 'f-phone' && ev.target.value.replace(/\D/g, '').length >= 9) formEvent('form_phone');
+  if (typeof ev.target.id === 'string' && ev.target.id.indexOf('f-') === 0) { form[ev.target.id] = ev.target.value; }
 });
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[role=button][data-act]')) { ev.preventDefault(); ev.target.click(); } });
 window.addEventListener('hashchange', onRoute);
 document.documentElement.lang = lang;
-showGate(); onRoute(); if (ageOk()) track('app_open', {});
+showGate(); onRoute(); preloadStock(); if (ageOk()) track('app_open', {});
 
 </script></body></html>
